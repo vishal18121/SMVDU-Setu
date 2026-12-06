@@ -1,293 +1,362 @@
 # SMVDU-Setu
 
-A comprehensive academic management system for Shri Mata Vaishno Devi University (SMVDU) that facilitates student and faculty interactions, internship tracking, and project submissions.
+**Academic Internship & Project Management Platform**
 
-## Description
+SMVDU-Setu is a full-stack academic management platform designed for Shri Mata Vaishno Devi University (SMVDU). It streamlines interactions between students, faculty members, coordinators, and Heads of Departments through centralized internship management, project submissions, evaluation workflows, and academic coordination.
 
-SMVDU-Setu is a full-stack web application designed to streamline academic processes between students and professors. The platform provides role-based access for students and faculty members, enabling seamless management of internship applications, project submissions, and academic records. Built with modern web technologies, it offers a responsive and intuitive interface for managing academic workflows.
+---
 
-## Features
+## 1. Overview
 
-### For Students
-- **Student Dashboard**: Personalized dashboard with academic information and quick access to features
-- **Internship Applications**: Submit and track internship applications with document uploads
-- **Project Submissions**: Submit project details within defined submission windows
-- **Profile Management**: View and manage personal academic information
-- **Real-time Status Updates**: Track application and submission statuses
+SMVDU-Setu provides a unified platform for managing academic activities and workflows.
 
-### For Professors
-- **Professor Dashboard**: Faculty-specific dashboard with profile management
-- **Submission Window Management**: Create and manage submission windows for projects and internships
-- **Student Supervision**: View and manage student submissions under your supervision
-- **Profile Information**: Display faculty designation, school, and contact information
-- **Authentication**: Secure login with JWT-based authentication
+### Core capabilities
 
-### General Features
-- **Role-Based Access Control**: Separate authentication flows for students and professors
-- **Submission Scheduling**: Time-controlled submission windows with start and end dates
-- **Document Upload**: Support for document uploads (Word documents) for submissions
-- **Responsive Design**: Mobile-friendly interface built with Tailwind CSS
-- **Hot Reload**: Development server with hot module replacement for rapid development
-- **Secure Authentication**: JWT-based authentication with bcrypt password hashing
-- **Database Integration**: PostgreSQL database for persistent data storage
+- Role-based authentication and authorization.
+- Student and faculty dashboards.
+- Internship applications and submission workflows.
+- Project proposals, submissions, and team management.
+- Faculty mentor allocation.
+- Internship and project evaluation coordination.
+- Submission scheduling and publication workflows.
+- Notifications and announcements.
+- Document uploads and academic guide access.
+- Responsive light and dark interfaces.
 
-## Tech Stack
+## 2. Technology Stack
 
-### Frontend
-- **React 19**: Modern React library for building user interfaces
-- **TypeScript 5.9**: Type-safe JavaScript for enhanced development experience
-- **Vite 8**: Fast build tool and development server
-- **Tailwind CSS v4**: Utility-first CSS framework for styling
-- **React Router DOM 7**: Client-side routing for navigation
-- **Lucide React**: Icon library for beautiful, consistent icons
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript 5.9 |
+| Build Tool | Vite 8 |
+| Styling | Tailwind CSS v4 |
+| Routing | React Router DOM 7 |
+| Backend | Node.js, Express 5 |
+| Database | PostgreSQL |
+| Authentication | JWT, HttpOnly cookies |
+| Password Security | bcryptjs |
+| Document Processing | Mammoth, Multer |
+| HTML Sanitization | DOMPurify |
+| Testing | node:test, Playwright |
+| Formatting | oxfmt |
 
-### Backend
-- **Express 5**: Fast, unopinionated web framework for Node.js
-- **Node.js**: JavaScript runtime for server-side logic
-- **PostgreSQL (pg)**: Relational database for data persistence
-- **JWT (jsonwebtoken)**: JSON Web Tokens for secure authentication
-- **bcryptjs**: Password hashing for security
-- **CORS**: Cross-Origin Resource Sharing support
-- **Express Rate Limit**: API rate limiting for security
-- **Multer**: Middleware for handling multipart/form-data (file uploads)
-- **Mammoth**: Library for converting Word documents to HTML
+## 3. System Architecture
 
-### Development Tools
-- **TypeScript**: Static type checking
-- **oxfmt**: Code formatting
-- **@vitejs/plugin-react**: Vite plugin for React
-- **@tailwindcss/vite**: Vite plugin for Tailwind CSS
+The intended deployment architecture separates the frontend, backend, and database.
 
-## Installation Steps
-
-### Prerequisites
-- Node.js (version 22.0.0 or higher recommended)
-- PostgreSQL database
-- npm package manager
-
-### Step 1: Clone the Repository
-```bash
-git clone <repository-url>
-cd SMVDU-Setu-main
+```text
+              Users
+                |
+                v
+       Cloudflare Pages
+        React + Vite SPA
+                |
+          HTTPS / API
+                |
+                v
+          Render
+       Express REST API
+                |
+                v
+         Neon PostgreSQL
+          Database
 ```
 
-### Step 2: Install Dependencies
+### Deployment providers
+
+| Component | Provider | Responsibility |
+|---|---|---|
+| Frontend | Cloudflare Pages | Static frontend hosting |
+| Backend | Render | Express API hosting |
+| Database | Neon | Managed PostgreSQL |
+| Repository | GitHub | Source control |
+
+**Deployment status:** This is the intended hosting architecture. Separate backend startup, frontend API configuration, production CORS, and cookie settings must be configured before deploying.
+
+## 4. Project Structure
+
+```text
+SMVDU-Setu/
+├── .figma/
+├── .kiro/
+├── Architecture png/
+├── e2e/
+│   ├── browser/
+│   ├── design/
+│   ├── isolated/
+│   └── perf/
+├── public/
+│   └── assets/
+├── server/
+│   ├── migrations/
+│   ├── scripts/
+│   ├── tests/
+│   └── index.js
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   ├── pages/
+│   └── utils/
+├── .env.example
+├── .env.e2e.example
+├── package.json
+├── package-lock.json
+├── playwright.config.ts
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+## 5. Local Development
+
+### Prerequisites
+
+- Node.js 22 or newer.
+- npm.
+- PostgreSQL.
+- Git.
+
+### Clone the repository
+
+```bash
+git clone https://github.com/vishal18121/SMVDU-Setu.git
+cd SMVDU-Setu
+```
+
+### Install dependencies
+
 ```bash
 npm install
 ```
 
-### Step 3: Database Setup
-Create a PostgreSQL database and run the necessary SQL scripts to create the required tables. The application expects the following tables:
-- `student_login`
-- `professor_login`
-- `internship`
-- `submission_window`
-- (Additional tables as defined in server/index.js)
+### Configure environment variables
 
-### Step 4: Configure Environment Variables
-Copy `.env.example` to `.env` in the project root and set your local PostgreSQL credentials and a unique, random JWT secret. The `.env` file is ignored by Git and is loaded by the project start scripts.
+Create a local `.env` file using the example:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure the required values:
+
 ```env
-# Database Configuration
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=smvdu_setu_db
 DB_USER=your_db_user
 DB_PASSWORD=your_db_password
 
-# JWT Secret
-JWT_SECRET=replace_with_a_long_random_secret
+JWT_SECRET=your_long_random_secret
+JWT_EXPIRES=30m
 
-# Server Configuration
 PORT=8443
 NODE_ENV=development
-JWT_EXPIRES=30m
 ```
 
-### Step 5: Start the Development Server
-```bash
-npm start
+Never commit `.env` or production credentials.
+
+### Database setup
+
+Create a PostgreSQL database and apply the required schema and migrations using the project's database setup process.
+
+The repository contains SQL migration files under:
+
+```text
+server/migrations/
 ```
 
-This command will start both the Vite development server and the Express backend server concurrently.
+Use an isolated database for testing. Never execute test or migration-rehearsal workflows against production unintentionally.
 
-To import students from a local CSV file, use `npm run import:students -- student_login.csv`. The CSV is ignored by Git because it may contain plaintext passwords; keep it private and delete it when it is no longer needed.
+### Start development
 
-The application will be available at `http://localhost:8443`
-
-## Usage Instructions
-
-### Starting the Application
-Run the following command to start both the frontend and backend servers:
 ```bash
-npm start
-```
-
-Alternatively, you can start them separately:
-```bash
-# Start the backend server
-npm run server
-
-# Start the frontend development server (in a new terminal)
 npm run dev
 ```
 
-### Building for Production
+The current development setup mounts the Express API into the Vite development server.
+
+Application:
+
+```text
+http://localhost:8443
+```
+
+## 6. Build and Testing
+
+### Production build
+
 ```bash
 npm run build
 ```
 
-### Previewing Production Build
+The frontend build output is generated in:
+
+```text
+dist/
+```
+
+### Preview
+
 ```bash
 npm run preview
 ```
 
-### Formatting Code
+### Formatting
+
 ```bash
 npm run format
 ```
 
-### Accessing the Application
-- Open your browser and navigate to `http://localhost:8443`
-- Choose your role (Student or Professor) from the login page
-- Enter your credentials to access your respective dashboard
+### Testing
 
-### Student Workflow
-1. Log in with student credentials
-2. View dashboard with personal information
-3. Navigate to Internship section to submit applications
-4. Upload required documents (Word format)
-5. Track application status
-6. Submit projects during active submission windows
+The project includes backend unit tests, PostgreSQL integration tests, Playwright browser tests, and UI accessibility verification.
 
-### Professor Workflow
-1. Log in with professor credentials
-2. View dashboard with faculty profile information
-3. Create submission windows for projects/internships
-4. Set start and end dates for submissions
-5. View and manage student submissions
-6. Monitor submission progress
+Database-backed tests use a separate isolated PostgreSQL database configured through `.env.e2e`.
 
-## Environment Variables
-
-The application uses the following environment variables (configure in `.env` file):
-
-| Variable | Description | Required | Default |
-|----------|-------------|----------|---------|
-| `DB_HOST` | PostgreSQL database host | Yes | localhost |
-| `DB_PORT` | PostgreSQL database port | Yes | 5432 |
-| `DB_NAME` | Database name | Yes | - |
-| `DB_USER` | Database username | Yes | - |
-| `DB_PASSWORD` | Database password | Yes | - |
-| `JWT_SECRET` | Secret key for JWT token signing | Yes | - |
-| `JWT_EXPIRES` | JWT token lifetime | No | 30m |
-| `PORT` | Server port | No | 8443 |
-| `NODE_ENV` | Environment (development/production) | No | development |
-| `FIGMA_PUBLIC_URL` | Public URL for Figma deployment | No | - |
-| `FIGMA_DEV_SERVER_HOST` | Dev server host | No | 0.0.0.0 |
-
-## Screenshots
-
-### Login Page
-![Login Page](screenshots/login-page.png)
-*Login interface with role selection for students and professors*
-
-### Student Dashboard
-![Student Dashboard](screenshots/student-dashboard.png)
-*Student dashboard showing personal information and quick access to features*
-
-### Professor Dashboard
-![Professor Dashboard](screenshots/professor-dashboard.png)
-*Professor dashboard with faculty profile information and management tools*
-
-### Internship Submission
-![Internship Submission](screenshots/internship-submission.png)
-*Internship application form with document upload functionality*
-
-### Submission Window Management
-![Submission Window](screenshots/submission-window.png)
-*Professor interface for creating and managing submission windows*
-
-## Project Structure
-
-```
-SMVDU-Setu-main/
-├── .figma/                 # Figma Make configuration
-├── .vscode/                # VS Code settings
-├── dist/                   # Production build output
-├── node_modules/           # Dependencies
-├── public/                 # Static assets
-├── server/                 # Express backend
-│   └── index.js           # Server entry point with API routes
-├── src/                   # Source code
-│   ├── components/        # Reusable React components
-│   ├── pages/            # Page components
-│   ├── screens/          # Screen components (dashboards)
-│   ├── App.tsx           # Main application component
-│   ├── index.css         # Global styles and Tailwind import
-│   └── main.tsx          # React entry point
-├── index.html             # HTML shell
-├── package.json           # Dependencies and scripts
-├── tsconfig.json          # TypeScript configuration
-├── vite.config.ts         # Vite configuration
-└── README.md             # This file
+```bash
+npm run test:e2e:identity
+npm run test:e2e:isolated:pg
+npm run test:e2e:isolated
+npm run test:ui:verify
 ```
 
-## API Endpoints
+Do not point isolated test workflows at production databases.
 
-### Authentication
-- `POST /api/student/login` - Student login
-- `POST /api/professor/login` - Professor login
+## 7. Production Deployment
 
-### Student Operations
-- `GET /api/student/profile` - Get student profile
-- `POST /api/internship` - Submit internship application
-- `GET /api/submission-window/active` - Get active submission windows
+The planned production environment uses Cloudflare Pages, Render, and Neon.
 
-### Professor Operations
-- `GET /api/faculty/profile` - Get faculty profile
-- `POST /api/submission-window` - Create submission window
-- `GET /api/submission-window/active` - Get active submission windows
+### Frontend — Cloudflare Pages
 
-### Health Check
-- `GET /api/health` - Server health check
+Expected configuration:
 
-## Security Features
+| Setting | Value |
+|---|---|
+| Repository | GitHub |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
 
-- **Password Hashing**: All passwords are hashed using bcryptjs before storage
-- **JWT Authentication**: Secure token-based authentication for all protected routes
-- **Rate Limiting**: API rate limiting to prevent abuse
-- **CORS Protection**: Configured CORS for secure cross-origin requests
-- **Input Validation**: Server-side validation for all user inputs
-- **SQL Injection Prevention**: Parameterized queries for database operations
+The frontend must use the deployed backend API URL rather than assuming that `/api` is served by the Vite development server.
 
-## Troubleshooting
+### Backend — Render
 
-### Common Issues
+The Express application will run as an independent Node.js web service.
 
-**Issue: Multiple lockfiles error**
-- **Solution**: Delete `pnpm-lock.yaml` and use `npm` as the package manager
+Before deployment, configure:
 
-**Issue: Database connection failed**
-- **Solution**: Verify PostgreSQL is running and environment variables are correctly set
+- A standalone Express server entry point.
+- A production start script.
+- Production environment variables.
+- Database connection pooling.
+- Frontend origin validation and CORS.
+- Secure HttpOnly cookie settings.
+- Health-check endpoint.
+- Appropriate request and upload limits.
 
-**Issue: Port already in use**
-- **Solution**: Change the `PORT` environment variable or stop the process using port 8443
+### Database — Neon
 
-**Issue: Build errors**
-- **Solution**: Clear the cache with `rm -rf node_modules/.vite` and try again
+Create a PostgreSQL database in Neon and configure the backend with its connection details.
 
-## Contributors
+Use environment variables rather than embedding credentials in source code.
 
-- Development Team - SMVDU
+Production database setup must include:
 
-## License
+- Schema and migration verification.
+- Restricted database credentials.
+- Secure connection configuration.
+- Backup and recovery planning.
+- Connection pooling appropriate to the hosting environment.
 
-This project is proprietary and confidential. All rights reserved.
+### Important deployment requirement
 
-## Support
+The current project uses a Vite integration to mount Express under `/api`. This is suitable for the existing combined development workflow but is not, by itself, a standalone Render backend deployment.
 
-For support and queries, please contact the development team or create an issue in the repository.
+The backend/frontend separation must be implemented and tested before treating the three-provider deployment as production-ready.
+
+## 8. Environment Variables
+
+The application currently documents the following configuration:
+
+| Variable | Purpose |
+|---|---|
+| `DB_HOST` | PostgreSQL host |
+| `DB_PORT` | PostgreSQL port |
+| `DB_NAME` | Database name |
+| `DB_USER` | Database username |
+| `DB_PASSWORD` | Database password |
+| `JWT_SECRET` | JWT signing secret |
+| `JWT_EXPIRES` | JWT expiration |
+| `PORT` | Server port |
+| `NODE_ENV` | Runtime environment |
+| `FIGMA_PUBLIC_URL` | Figma deployment URL |
+| `FIGMA_DEV_SERVER_HOST` | Figma development host |
+
+Configure production-specific values in the hosting providers' environment-variable settings. Do not upload secrets to GitHub.
+
+## 9. Security
+
+The application includes:
+
+- bcrypt password hashing.
+- JWT-based authentication.
+- HttpOnly session cookies.
+- Role-based authorization.
+- API rate limiting.
+- CORS controls.
+- Server-side input validation.
+- Parameterized SQL queries.
+- HTML sanitization for document previews.
+
+Production deployment must additionally verify secure cookie attributes, HTTPS, trusted frontend origins, and secret management.
+
+## 10. API Overview
+
+API routes are currently mounted under `/api`.
+
+| Area | Routes |
+|---|---|
+| Authentication | `/api/auth/*` |
+| Students | `/api/student/*` |
+| Internships | `/api/internships`, `/api/internship-submission-form` |
+| Projects | `/api/project-submission-form`, `/api/project-teams/*` |
+| Faculty | `/api/faculty/*`, `/api/professor/*` |
+| HOD | `/api/hod/*` |
+| Announcements | `/api/announcements` |
+| Health | `/api/health` |
+
+Protected routes require an authenticated session.
+
+## 11. Repository and Contribution
+
+Repository:
+
+https://github.com/vishal18121/SMVDU-Setu
+
+For development:
+
+1. Clone the repository.
+2. Create a separate feature branch.
+3. Implement and test your changes.
+4. Verify the production build.
+5. Submit changes through a reviewed pull request.
+
+Never commit database credentials, student records, local backups, or private environment files.
+
+## 12. License and Usage
+
+This project is developed for academic use at Shri Mata Vaishno Devi University.
+
+**Proprietary and confidential. All rights reserved.**
 
 ---
 
-**Note**: This application is designed for academic use at Shri Mata Vaishno Devi University. Unauthorized access or misuse is prohibited.
+**SMVDU-Setu — Connecting Academic Workflows.**
