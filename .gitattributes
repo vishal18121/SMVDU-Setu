@@ -1,0 +1,28 @@
+# Line endings: let Git normalize text files (LF in the repository).
+* text=auto
+
+# Binary files: stored as normal Git objects (no Git LFS), never diffed or
+# converted.
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.webp   binary
+*.ico    binary
+*.pdf    binary
+*.docx   binary
+*.xlsx   binary
+*.pptx   binary
+*.woff   binary
+*.woff2  binary
+*.ttf    binary
+*.otf    binary
+*.eot    binary
+*.zip    binary
+*.gz     binary
+*.wasm   binary
+
+# Text files that must keep Windows line endings.
+*.ps1    text eol=crlf
+*.bat    text eol=crlf
+*.cmd    text eol=crlf

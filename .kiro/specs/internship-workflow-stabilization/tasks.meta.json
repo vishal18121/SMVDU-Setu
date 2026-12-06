@@ -1,0 +1,324 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "7/7 fail on unfixed code: (1) publish rowCount 0 -> {\"success\":true,\"published\":true,\"notificationCount\":1}, no alreadyPublished, notification INSERT ran; (2) GET /submission-window/internship 42P01 -> 500 \"Failed to fetch Internship forms.\"; (3) GET active?type=Internship 42P01 -> 500; (4) GET active?type=Project 42P01 -> 500 (expected 200); (5) POST publish 42P01 -> 500 \"Failed to publish internship form.\"; (6) GET /student/internship-submissions with form2.submission_id -> 500; (7) Form-II INSERT SQL contains window_id and RETURNING submission_id",
+      "lastRunTimestamp": 1796136914261
+    },
+    "2. Write preservation property tests (BEFORE implementing fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796137150411
+    },
+    "3.6 Verify bug condition exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1796138823129
+    },
+    "3.7 Verify preservation tests still pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1796138872954
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136768725
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136780893
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136995211
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136768793
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796137000332
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796137234179
+      }
+    ],
+    "3.1 Backend: schema-missing error mapping and publish idempotency in `server/index.js`": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136768879
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796137242735
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796137565720
+      }
+    ],
+    "3.2 Backend: align Form-II queries with the live schema": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136768931
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796137571680
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138051512
+      }
+    ],
+    "3.3 Frontend: coordinator in-flight protection in `src/pages/InternshipCoordinatorDashboard.tsx`": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136768978
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138057729
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138157603
+      }
+    ],
+    "3.4 Frontend: student error and empty-state handling": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136769024
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138167146
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138343449
+      }
+    ],
+    "3.5 Student Dashboard API audit and confirmed-defect fixes": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136769075
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138351023
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138780045
+      }
+    ],
+    "3.6 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136769134
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138792302
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138836861
+      }
+    ],
+    "3.7 Verify preservation tests still pass": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136769209
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138843479
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138888500
+      }
+    ],
+    "4. Write regression tests for the stabilized workflow": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136769256
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138895387
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796139183376
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796136769307
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796139189809
+      },
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796139349958
+      },
+      {
+        "executionId": "f5d32bbc-64fb-46c5-97cc-c2bea6e36ad7",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796139730828
+      },
+      {
+        "executionId": "f5d32bbc-64fb-46c5-97cc-c2bea6e36ad7",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796139751368
+      },
+      {
+        "executionId": "f5d32bbc-64fb-46c5-97cc-c2bea6e36ad7",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796139757293
+      }
+    ],
+    "3. Fix for internship workflow failures (backend, frontend, audit)": [
+      {
+        "executionId": "d1bede5e-2e86-4236-af15-a0606452891f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796138888561
+      }
+    ],
+    "6. Read-only PostgreSQL schema diagnostic and query compatibility report": [
+      {
+        "executionId": "f5d32bbc-64fb-46c5-97cc-c2bea6e36ad7",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796139730910
+      },
+      {
+        "executionId": "f5d32bbc-64fb-46c5-97cc-c2bea6e36ad7",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796139765082
+      },
+      {
+        "executionId": "f5d32bbc-64fb-46c5-97cc-c2bea6e36ad7",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796140438190
+      }
+    ],
+    "7.1 Fix session-year type mismatch at `server/index.js` ~1018": [
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796140619675
+      },
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796140640356
+      },
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796140907320
+      }
+    ],
+    "7.2 Fix Project Form-II session mismatch at `server/projectMentorAllocation.js` ~1447": [
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796140619772
+      },
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796140915576
+      },
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796141055592
+      }
+    ],
+    "7.3 Fix Project Form-I eligibility alias at `server/projectForm1Eligibility.js` ~27": [
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796140619837
+      },
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796141064836
+      },
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796141140907
+      }
+    ],
+    "7.4 Verify the three fixes": [
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796140619897
+      },
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796141148593
+      },
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796141512328
+      }
+    ],
+    "7. Fix three confirmed PostgreSQL query defects from the read-only diagnostic": [
+      {
+        "executionId": "cc4ee5e5-a60d-48cc-9f3e-c475a9a54fd4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796141512428
+      }
+    ]
+  }
+}

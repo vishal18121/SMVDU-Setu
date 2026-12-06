@@ -1,0 +1,188 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Generate the resized images": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414889736
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414900994
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414986374
+      }
+    ],
+    "1.2 Move Google Fonts to a non-blocking link and add favicon links": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414889837
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414901462
+      }
+    ],
+    "1.3 Social icon tap targets": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414889920
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414992395
+      }
+    ],
+    "2.1 Contrast": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414890032
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415064065
+      }
+    ],
+    "2.2 Footer lists and crawlable nav links": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414890102
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415142354
+      }
+    ],
+    "2.3 Login landmark and show-password target": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414890179
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415237868
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415302270
+      }
+    ],
+    "2.4 Header logo": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414890249
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415307353
+      }
+    ],
+    "3. Unused JavaScript check": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414890326
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415373862
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415467359
+      }
+    ],
+    "4. Browser spec `e2e/browser/24-lighthouse-fixes.spec.ts`": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414890409
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415472483
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415620856
+      }
+    ],
+    "5. Checkpoint: regression": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414890509
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796415626000
+      }
+    ],
+    "6. Lighthouse rerun and report": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796414890585
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796416778832
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796417003594
+      }
+    ],
+    "1. Static assets, fonts and utility-bar CSS": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796417089675
+      }
+    ],
+    "2. Page markup and colour fixes": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796417089898
+      }
+    ],
+    "7. Student card label contrast follow-up": [
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796417090158
+      },
+      {
+        "executionId": "54369697-4886-4ac5-9096-960b16dc3d04",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796417303122
+      }
+    ]
+  }
+}

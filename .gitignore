@@ -1,0 +1,53 @@
+node_modules/
+dist/
+build/
+.cache/
+.env*
+!.env.example
+!.env.e2e.example
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+*-debug.log*
+logs/
+*.log
+student-import*.csv
+student_login.csv
+.claude-replay.*
+.tmp-*
+/.figma/design-context/
+
+# Platform-managed agentplat state, not project source. In the
+# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
+# repo root IS the workspace root, so these land inside this repo rather than
+# beside it.
+/.plugins/
+/.opencode-skills/
+
+# Local database backups (contain production data; never commit or upload)
+db-backups/
+
+# Playwright browser suite output (screenshots, traces, HTML report)
+test-results/
+playwright-report/
+
+# Local source snapshot from the design migration (duplicate of src/)
+design-backups/
+
+# Local-only files kept out of Git
+LightHouse-Results.pdf
+.vscode/
+
+# Test and tool output
+coverage/
+.playwright/
+
+# OS / editor files
+Thumbs.db
+.DS_Store
+*.swp
+
+# Ignore all Markdown documentation except the root README
+# (/README.md is anchored to the root, so nested README.md files stay ignored)
+*.md
+!/README.md

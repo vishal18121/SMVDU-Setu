@@ -1,0 +1,90 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Mobile dashboard TBT traces": [
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796478475751
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796478480984
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796483849824
+      }
+    ],
+    "2. Home mobile LCP": [
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796478475818
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796483850070
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796486677937
+      }
+    ],
+    "3. Verification script fixes": [
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796478475891
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796486678088
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796487984503
+      }
+    ],
+    "4. Review the `dangerouslySetInnerHTML` sinks and propose sanitization": [
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796478476020
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796487984773
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796488129254
+      }
+    ],
+    "5. Figma Make deployment checklist": [
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796478476091
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796488129522
+      },
+      {
+        "executionId": "4ec7352a-b781-41d4-8480-5f99a59c9cb5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796488280424
+      }
+    ]
+  }
+}

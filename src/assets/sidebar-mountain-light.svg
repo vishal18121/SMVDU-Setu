@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 1200"
+     width="800" height="1200"
+     role="img"
+     aria-labelledby="title2 desc2">
+  <title id="title2">Nurturing Minds for a Better Tomorrow</title>
+  <desc id="desc2">Minimal burgundy university graphic with rose-cream line-art mountain range.</desc>
+
+  <!-- Subtle atmospheric mountain silhouettes -->
+  <g fill="none" stroke="#E6A0A3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 610 C90 550 130 500 205 470 C275 440 335 355 400 285 C470 360 525 405 585 470 C650 505 710 555 800 610"
+          stroke-width="3" opacity=".38"/>
+    <path d="M0 655 C90 600 135 570 220 515 C290 470 350 390 400 300 C455 390 510 455 585 510 C670 570 725 600 800 650"
+          stroke-width="2.5" opacity=".28"/>
+  </g>
+
+  <!-- Main mountain range -->
+  <g fill="none" stroke="#E6A0A3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 655
+             L62 620 L118 570 L170 548 L220 505
+             L272 452 L320 410 L356 360
+             L400 292
+             L438 355 L475 395 L512 425
+             L555 468 L605 505 L655 548 L705 585 L760 610 L800 645"
+          stroke-width="3.2"/>
+    <path d="M400 292 L382 338 L362 374 L345 415 L326 452 L306 490 L280 525" stroke-width="2.8"/>
+    <path d="M400 292 L422 335 L438 370 L458 405 L477 440 L500 475 L530 515" stroke-width="2.8"/>
+    <path d="M356 360 L326 378 L302 410 L272 428 L244 455 L218 470" stroke-width="2.2"/>
+    <path d="M320 410 L295 435 L274 462 L252 488 L226 505" stroke-width="2"/>
+    <path d="M272 452 L250 475 L230 490 L208 515 L190 528" stroke-width="1.8"/>
+    <path d="M438 355 L462 378 L480 405 L505 420 L525 450 L550 466" stroke-width="2.2"/>
+    <path d="M475 395 L493 422 L520 442 L536 470 L563 488" stroke-width="2"/>
+    <path d="M512 425 L536 448 L553 470 L580 492 L603 505" stroke-width="1.8"/>
+    <path d="M0 655 L48 625 L78 600 L112 578 L142 600 L170 548" stroke-width="2.3"/>
+    <path d="M800 645 L765 620 L735 600 L706 578 L675 600 L655 548" stroke-width="2.3"/>
+    <path d="M120 735 L170 695 L205 660 L238 690 L275 655 L318 700" stroke-width="2.8"/>
+    <path d="M500 700 L545 660 L580 695 L620 650 L665 705 L710 680 L760 725" stroke-width="2.8"/>
+    <g stroke-width="1.5" opacity=".9">
+      <path d="M105 610 L125 595 L143 580"/>
+      <path d="M150 630 L173 608 L194 592"/>
+      <path d="M214 565 L233 548 L248 532"/>
+      <path d="M286 520 L302 505 L314 487"/>
+      <path d="M348 405 L360 388 L371 365"/>
+      <path d="M430 405 L445 425 L457 446"/>
+      <path d="M493 500 L512 516 L529 530"/>
+      <path d="M568 535 L588 550 L606 566"/>
+      <path d="M646 570 L665 585 L684 600"/>
+    </g>
+  </g>
+
+  <!-- Text -->
+  <g fill="#F2DCDD" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+    <text x="400" y="925" font-size="47">Nurturing Minds</text>
+    <text x="400" y="980" font-size="43">for a Better Tomorrow</text>
+  </g>
+
+  <!-- Divider -->
+  <rect x="350" y="1030" width="100" height="5" rx="2.5" fill="#F2DCDD" opacity="0.5"/>
+</svg>

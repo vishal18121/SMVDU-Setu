@@ -1,0 +1,52 @@
+{
+  "name": "figma-make-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "npm run server & npm run dev",
+    "dev": "node --env-file-if-exists=.env ./node_modules/vite/bin/vite.js",
+    "server": "node --env-file-if-exists=.env server/index.js",
+    "preview": "node --env-file-if-exists=.env ./node_modules/vite/bin/vite.js preview",
+    "import:students": "node --env-file-if-exists=.env server/import-students.mjs",
+    "build": "vite build",
+    "test:browser": "playwright test",
+    "test:ui:verify": "node e2e/design/verify-ui.mjs",
+    "test:e2e:guard": "node --test e2e/isolated/dbIdentityGuard.test.mjs",
+    "test:e2e:identity": "node e2e/isolated/run.mjs check",
+    "test:e2e:isolated": "node e2e/isolated/run.mjs playwright",
+    "test:e2e:isolated:pg": "node e2e/isolated/run.mjs postgres",
+    "format": "oxfmt"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dompurify": "^3.5.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "jsonwebtoken": "^9.0.3",
+    "mammoth": "^1.13.0",
+    "multer": "^2.0.2",
+    "pg": "^8.23.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.18.4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "oxfmt": "^0.2.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.5"
+  }
+}

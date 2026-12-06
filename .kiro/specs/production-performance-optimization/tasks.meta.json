@@ -1,0 +1,259 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Measurement harness": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930211
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459936454
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796460792679
+      }
+    ],
+    "1.2 Capture the baseline": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930287
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796460798659
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796462084288
+      }
+    ],
+    "2.1 Logo in WebP with responsive sources": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930401
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796462101685
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796462370256
+      }
+    ],
+    "2.2 Campus photo and other images": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930477
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796462377105
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796462904814
+      }
+    ],
+    "3.1 Font audit and loading choice": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930543
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796462912043
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796464761760
+      }
+    ],
+    "3.2 Theme init": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930610
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796464771251
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796465403342
+      }
+    ],
+    "4.1 Bundle analysis and splitting": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930684
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796465410767
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796468552150
+      }
+    ],
+    "4.2 Duplicate `/api/internships` requests": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930775
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796468567920
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796468816406
+      }
+    ],
+    "5. SEO metadata": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930839
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796468824177
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796469005027
+      }
+    ],
+    "6. Production security plan": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930901
+      },
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796469010688
+      },
+      {
+        "executionId": "686c00a5-e0ce-4714-aa66-f6a558575c31",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796469928939
+      },
+      {
+        "executionId": "686c00a5-e0ce-4714-aa66-f6a558575c31",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796470260698
+      }
+    ],
+    "7. Browser spec `e2e/browser/25-production-performance.spec.ts`": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459930965
+      },
+      {
+        "executionId": "686c00a5-e0ce-4714-aa66-f6a558575c31",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796470266523
+      },
+      {
+        "executionId": "686c00a5-e0ce-4714-aa66-f6a558575c31",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796470448564
+      }
+    ],
+    "8. Checkpoint: regression": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459931077
+      },
+      {
+        "executionId": "686c00a5-e0ce-4714-aa66-f6a558575c31",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796470454600
+      },
+      {
+        "executionId": "686c00a5-e0ce-4714-aa66-f6a558575c31",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796473386303
+      }
+    ],
+    "9. Final Lighthouse and report": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796459931159
+      },
+      {
+        "executionId": "686c00a5-e0ce-4714-aa66-f6a558575c31",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796473396488
+      },
+      {
+        "executionId": "686c00a5-e0ce-4714-aa66-f6a558575c31",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796476953428
+      }
+    ],
+    "1. Production Lighthouse baseline": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796462084447
+      }
+    ],
+    "2. Images and LCP": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796462904979
+      }
+    ],
+    "3. Fonts and critical rendering": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796465403508
+      }
+    ],
+    "4. JavaScript and network": [
+      {
+        "executionId": "64c532e8-ad41-4d93-9271-d5f20cc99919",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796468816577
+      }
+    ]
+  }
+}

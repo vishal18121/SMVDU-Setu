@@ -1,0 +1,178 @@
+-- RETIRED. DO NOT APPLY. Kept only as history; the extension .retired keeps it out of any *.sql run.
+--
+-- Replaced by 20261203_001_project_schedule_five_events.sql, which creates the same two
+-- tables with the five-event CHECK and UNIQUE (schedule_id, event_type) and can be re-run.
+-- Why this file is out of the run order:
+--   * it creates project_schedule_events with a CHECK that allows only 2 of the 5 events, so
+--     20261203_001 had to widen it right afterwards (two conflicting definitions);
+--   * its preflight aborts when either table already exists, so it cannot be re-run;
+--   * its name shares the prefix 20261129_001 with the superseded internship_form_workflow
+--     file, which docs and reports call "do not apply"; the shared prefix made this file's
+--     status ambiguous.
+-- It did not depend on the old internship_submission schema; the schedule tables were
+-- still needed, so their creation moved into 20261203_001 instead of being dropped.
+-- The guard below aborts the file if it is ever run by mistake.
+
+DO $retired$ BEGIN
+  RAISE EXCEPTION 'Migration 20261129_001_project_schedule_events is RETIRED. Apply 20261203_001_project_schedule_five_events.sql instead.';
+END $retired$;
+BEGIN;
+
+DO $$
+DECLARE
+  event_key_type text;
+  event_key_length integer;
+  student_index_ok boolean;
+  professor_index_ok boolean;
+  professor_id_is_primary_key boolean;
+BEGIN
+  IF to_regclass('public.professor_login') IS NULL THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: public.professor_login is missing.';
+  END IF;
+  IF to_regclass('public.notifications') IS NULL THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: public.notifications is missing.';
+  END IF;
+  IF to_regclass('public.project_schedule') IS NOT NULL OR
+     to_regclass('public.project_schedule_events') IS NOT NULL THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: a schedule relation already exists; inspect its definition before applying this migration.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'professor_login'
+       AND column_name = 'professor_id' AND data_type = 'character varying'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'professor_login'
+       AND column_name = 'school'
+  ) THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: professor_login.professor_id (VARCHAR) and school are required.';
+  END IF;
+
+  SELECT EXISTS (
+    SELECT 1
+      FROM pg_constraint c
+      JOIN unnest(c.conkey) WITH ORDINALITY key(attnum, ordinality) ON TRUE
+      JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = key.attnum
+     WHERE c.conrelid = 'public.professor_login'::regclass
+       AND c.contype IN ('p', 'u')
+       AND key.ordinality = 1
+       AND a.attname = 'professor_id'
+       AND cardinality(c.conkey) = 1
+  ) INTO professor_id_is_primary_key;
+  IF NOT professor_id_is_primary_key THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: professor_login.professor_id must be uniquely constrained for the coordinator foreign key.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'student_login'
+       AND column_name = 'entry_number'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'student_login'
+       AND column_name = 'school'
+  ) OR NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'student_login'
+       AND column_name = 'year'
+  ) THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: student_login.entry_number, school and year are required for scoped notifications.';
+  END IF;
+
+  IF to_regclass('public.professor_role_assignments') IS NULL OR NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'professor_role_assignments'
+       AND column_name IN ('professor_id', 'school', 'role_code', 'is_active', 'session_year')
+     GROUP BY table_name HAVING COUNT(*) = 5
+  ) THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: professor_role_assignments must provide professor, school, role, active status and session year for scoped coordinator/HOD notifications.';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'professor_role_assignments'
+       AND column_name = 'is_active' AND data_type = 'boolean'
+  ) THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: professor_role_assignments.is_active must be BOOLEAN.';
+  END IF;
+
+  SELECT data_type, character_maximum_length
+    INTO event_key_type, event_key_length
+    FROM information_schema.columns
+   WHERE table_schema = 'public' AND table_name = 'notifications' AND column_name = 'event_key';
+  IF NOT FOUND OR event_key_type <> 'character varying' OR event_key_length < 80 THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: notifications.event_key must be VARCHAR(80) or wider; apply the existing notification idempotency migrations first.';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'notifications'
+       AND column_name IN ('recipient_professor_id', 'recipient_student_entry_number', 'notification_type', 'title', 'message', 'related_role', 'sender_professor_id')
+     GROUP BY table_name HAVING COUNT(*) = 7
+  ) THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: required notification recipient/content columns are missing.';
+  END IF;
+
+  SELECT EXISTS (
+    SELECT 1 FROM pg_index i JOIN pg_class idx ON idx.oid = i.indexrelid
+     WHERE i.indrelid = 'public.notifications'::regclass AND idx.relname = 'uq_notifications_student_event'
+       AND i.indisunique AND i.indisvalid AND i.indnkeyatts = 2 AND i.indnatts = 2
+       AND pg_get_indexdef(i.indexrelid, 1, true) = 'recipient_student_entry_number'
+       AND pg_get_indexdef(i.indexrelid, 2, true) = 'event_key'
+       AND regexp_replace(pg_get_expr(i.indpred, i.indrelid), '[[:space:]()]', '', 'g') =
+           'recipient_student_entry_numberISNOTNULLANDevent_keyISNOTNULL'
+  ) INTO student_index_ok;
+  SELECT EXISTS (
+    SELECT 1 FROM pg_index i JOIN pg_class idx ON idx.oid = i.indexrelid
+     WHERE i.indrelid = 'public.notifications'::regclass AND idx.relname = 'uq_notifications_professor_event'
+       AND i.indisunique AND i.indisvalid AND i.indnkeyatts = 2 AND i.indnatts = 2
+       AND pg_get_indexdef(i.indexrelid, 1, true) = 'recipient_professor_id'
+       AND pg_get_indexdef(i.indexrelid, 2, true) = 'event_key'
+       AND regexp_replace(pg_get_expr(i.indpred, i.indrelid), '[[:space:]()]', '', 'g') =
+           'recipient_professor_idISNOTNULLANDevent_keyISNOTNULL'
+  ) INTO professor_index_ok;
+  IF NOT student_index_ok OR NOT professor_index_ok THEN
+    RAISE EXCEPTION 'Cannot create Project Scheduling: expected student and professor recipient/event_key unique indexes are missing or incompatible.';
+  END IF;
+END
+$$;
+
+CREATE TABLE public.project_schedule (
+  id BIGSERIAL PRIMARY KEY,
+  coordinator_id VARCHAR(10) NOT NULL REFERENCES public.professor_login(professor_id),
+  school VARCHAR(100) NOT NULL,
+  year INTEGER NOT NULL CHECK (year BETWEEN 2000 AND 2099),
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  status VARCHAR(20) NOT NULL DEFAULT 'DRAFT' CHECK (status IN ('DRAFT', 'PUBLISHED')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  published_at TIMESTAMPTZ,
+  CONSTRAINT project_schedule_one_per_school_year UNIQUE (school, year)
+);
+
+CREATE INDEX idx_project_schedule_school_year
+  ON public.project_schedule (school, year, id);
+
+CREATE TABLE public.project_schedule_events (
+  id BIGSERIAL PRIMARY KEY,
+  schedule_id BIGINT NOT NULL REFERENCES public.project_schedule(id) ON DELETE CASCADE,
+  event_type VARCHAR(40) NOT NULL CHECK (event_type IN (
+    'MID_SEMESTER_PRESENTATION_I',
+    'FINAL_PRESENTATION_II_REPORT'
+  )),
+  event_name VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'DRAFT' CHECK (status IN ('DRAFT', 'PUBLISHED')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  published_at TIMESTAMPTZ,
+  CONSTRAINT project_schedule_events_date_range_check CHECK (end_date >= start_date)
+);
+
+CREATE INDEX idx_project_schedule_events_schedule
+  ON public.project_schedule_events (schedule_id, start_date, id);
+
+COMMIT;

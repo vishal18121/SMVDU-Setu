@@ -1,0 +1,704 @@
+{
+  "pbtResults": {
+    "3.4 Write and run the bug condition exploration test against the Test DB before any backend change": {
+      "status": "passed",
+      "failingExample": "Project window 1 (unpublished) visible to eligible student via GET /submission-window/active?type=Project; GET /project-form/windows and POST /project-form/windows/:id/publish return 404; Internship Form-II window_id is null, expected 3",
+      "lastRunTimestamp": 1796145692569
+    },
+    "3.5 Write and run the preservation tests against the Test DB before any backend change": {
+      "status": "passed",
+      "lastRunTimestamp": 1796146082108
+    },
+    "8.3 Verify the exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1796149547948
+    },
+    "8.4 Verify the preservation tests still pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1796149612409
+    }
+  },
+  "executionHistory": {
+    "1. Read-only inspection of the dev database and the code rules": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142751101
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142761890
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796143716072
+      }
+    ],
+    "2.1 Create `server/migrations/20261201_001_internship_form_publication.sql` (Migration A)": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142751272
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796143824914
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796143889862
+      }
+    ],
+    "2.2 Create `server/migrations/20261201_002_internship_form2_session_identity.sql` (Migration B)": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142751363
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796143897661
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144001549
+      }
+    ],
+    "2.3 Create `server/migrations/20261201_003_project_form_publication.sql` (Migration C)": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142751465
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144007847
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144067061
+      }
+    ],
+    "2.4 Create `server/migrations/20261201_004_project_form2_team_session_unique.sql` (Migration D)": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142751592
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144080380
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144173002
+      }
+    ],
+    "2.5 Update `docs/project-workflow-migration-order.md`": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142751679
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144182456
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144266883
+      }
+    ],
+    "2.6 Verify the migration files without applying them": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142751766
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144276098
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144440098
+      }
+    ],
+    "3.1 Write `server/scripts/e2eTestDatabase.mjs`": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142751854
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144450453
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144603617
+      }
+    ],
+    "3.2 Run the script and verify the schema with read-only checks": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142751935
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144611019
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144782674
+      }
+    ],
+    "3.3 Write the seed support `server/e2eTestSupport.js`": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752014
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144789350
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796145462846
+      }
+    ],
+    "3.4 Write and run the bug condition exploration test against the Test DB before any backend change": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752091
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796145471849
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796145717598
+      }
+    ],
+    "3.5 Write and run the preservation tests against the Test DB before any backend change": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752170
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796145727764
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146105813
+      }
+    ],
+    "4.1 Store the window relationship on Form-II insert": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752254
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146113326
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146474029
+      }
+    ],
+    "4.2 Verify and fix list, publish, visibility, retrieval and CSV against the Test DB": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752333
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146481731
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146711328
+      }
+    ],
+    "5.1 Create `server/projectFormPublication.js` with `registerProjectFormPublicationRoutes(app, { pool, requireAuth })`": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752417
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146719684
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146823973
+      }
+    ],
+    "5.2 Register the routes and require publication for students": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752493
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146831872
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796147988499
+      }
+    ],
+    "5.3 Duplicate handling for Project Form-II": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752577
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796147995392
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796148097680
+      }
+    ],
+    "5.4 Verify coordinator retrieval and CSV for Project against the Test DB": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752664
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796148105297
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796148350858
+      }
+    ],
+    "6. Frontend: Project coordinator publish controls (`src/pages/InternshipCoordinatorDashboard.tsx`)": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752743
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796148358805
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796148513360
+      }
+    ],
+    "7. MOCKED tests for the new behavior": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752823
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796148521042
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796148935047
+      }
+    ],
+    "8.1 Internship suite `server/internshipWorkflow.e2e.postgres.test.js`": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752905
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796148942255
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149167623
+      }
+    ],
+    "8.2 Project suite `server/projectWorkflow.e2e.postgres.test.js`": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142752980
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149174409
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149506847
+      }
+    ],
+    "8.3 Verify the exploration test now passes": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142753060
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149516249
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149565793
+      }
+    ],
+    "8.4 Verify the preservation tests still pass": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142753150
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149566415
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149625846
+      }
+    ],
+    "9. Checkpoint - run every check and clean up": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142753276
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149626129
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149959729
+      }
+    ],
+    "10. Final acceptance report `evaluation-workflows-acceptance-report.md` at the repository root": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796142753352
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149959869
+      },
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796150096420
+      }
+    ],
+    "2. Prepare the migrations (files only; do not apply to the dev database)": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796144440157
+      }
+    ],
+    "3. Create the isolated test database and verify it, then run the baseline exploration and preservation tests": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146105868
+      }
+    ],
+    "4. Backend: Internship workflow (`server/index.js`, `server/internshipSubmissionsQuery.js`)": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796146711390
+      }
+    ],
+    "5. Backend: Project workflow (new `server/projectFormPublication.js`, `server/index.js`, `server/projectMentorAllocation.js` only if a defect is found)": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796148351008
+      }
+    ],
+    "8. REAL PostgreSQL acceptance suites against the Test DB": [
+      {
+        "executionId": "40b8da7d-bb5f-4886-8620-4292c5a67a48",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796149625935
+      }
+    ],
+    "11. Pre-migration readiness checks for the dev database `smvdu_setu_db` (do NOT execute migrations)": [
+      {
+        "executionId": "5987ac6f-94ab-4614-aa6c-f7803c9abcc5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796150408984
+      },
+      {
+        "executionId": "5987ac6f-94ab-4614-aa6c-f7803c9abcc5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796150419882
+      },
+      {
+        "executionId": "5987ac6f-94ab-4614-aa6c-f7803c9abcc5",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796150812809
+      }
+    ],
+    "12. Resolve pre-execution blockers: backup ignore rule and Migration D NULL-session uniqueness (do NOT apply migrations to `smvdu_setu_db`)": [
+      {
+        "executionId": "047adc71-baa9-41a5-87da-c5ee9d5340a1",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796151769642
+      },
+      {
+        "executionId": "047adc71-baa9-41a5-87da-c5ee9d5340a1",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796151777558
+      },
+      {
+        "executionId": "3d9d1e27-a79c-4ece-b6e0-83ec9237fe93",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796155365933
+      },
+      {
+        "executionId": "45c95436-66fc-429e-84ac-3f9bd69f27fa",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796155754895
+      },
+      {
+        "executionId": "9adf9bf2-e04d-4113-b7e3-e238b055425a",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796156773846
+      }
+    ],
+    "13. Migration D: replace the legacy NULLS DISTINCT index transactionally (edit only; do NOT execute)": [
+      {
+        "executionId": "db32f5cb-a87a-4ad6-b671-3da04f64b6d8",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796156976468
+      },
+      {
+        "executionId": "db32f5cb-a87a-4ad6-b671-3da04f64b6d8",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796156982258
+      },
+      {
+        "executionId": "db32f5cb-a87a-4ad6-b671-3da04f64b6d8",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796157260032
+      }
+    ],
+    "14. Execute Migrations A, B, C, D on the local dev database `smvdu_setu_db` (USER-AUTHORIZED)": [
+      {
+        "executionId": "9e6c4a28-783f-47cf-b991-8a9857d9d50d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796157725592
+      },
+      {
+        "executionId": "9e6c4a28-783f-47cf-b991-8a9857d9d50d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796157726215
+      },
+      {
+        "executionId": "9e6c4a28-783f-47cf-b991-8a9857d9d50d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796157993660
+      }
+    ],
+    "15. Read-only inventory of every `.sql` file → `SQL_FILE_INVENTORY.md` at the repo root": [
+      {
+        "executionId": "85fbaf6e-8b58-4090-a528-17b67e74c5d0",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796191938884
+      },
+      {
+        "executionId": "85fbaf6e-8b58-4090-a528-17b67e74c5d0",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796191945485
+      },
+      {
+        "executionId": "85fbaf6e-8b58-4090-a528-17b67e74c5d0",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796192443635
+      }
+    ],
+    "16. Documentation and error-message consistency after Migrations A–D were applied to `smvdu_setu_db`": [
+      {
+        "executionId": "902b00e8-ceed-4d8f-8e64-bd13e2ebda2f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796192728529
+      },
+      {
+        "executionId": "902b00e8-ceed-4d8f-8e64-bd13e2ebda2f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796192735916
+      },
+      {
+        "executionId": "902b00e8-ceed-4d8f-8e64-bd13e2ebda2f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796193113242
+      }
+    ],
+    "17.1 Defect 1: Internship Form-II submission without `location` returns 500": [
+      {
+        "executionId": "acc19315-7633-4380-8a52-5e3cc13f369f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796193380197
+      },
+      {
+        "executionId": "acc19315-7633-4380-8a52-5e3cc13f369f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796193387882
+      },
+      {
+        "executionId": "acc19315-7633-4380-8a52-5e3cc13f369f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796194104226
+      }
+    ],
+    "17.2 Defect 2: back-to-back certificate uploads intermittently return 503 \"capacity is busy\" and failed attempts count toward the per-student limit": [
+      {
+        "executionId": "acc19315-7633-4380-8a52-5e3cc13f369f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796193380377
+      },
+      {
+        "executionId": "acc19315-7633-4380-8a52-5e3cc13f369f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796194104549
+      },
+      {
+        "executionId": "acc19315-7633-4380-8a52-5e3cc13f369f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796195803811
+      }
+    ],
+    "17.3 Defect 3: `certificate_cleanup_failed` logged on rejected duplicate Form-II uploads": [
+      {
+        "executionId": "acc19315-7633-4380-8a52-5e3cc13f369f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796193380505
+      },
+      {
+        "executionId": "acc19315-7633-4380-8a52-5e3cc13f369f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796195804663
+      },
+      {
+        "executionId": "06e4dbea-9b8d-4d13-94ba-1ce0d146cad4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796199123591
+      }
+    ],
+    "17.4 Verify all three fixes": [
+      {
+        "executionId": "acc19315-7633-4380-8a52-5e3cc13f369f",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796193380631
+      },
+      {
+        "executionId": "06e4dbea-9b8d-4d13-94ba-1ce0d146cad4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796199123871
+      },
+      {
+        "executionId": "06e4dbea-9b8d-4d13-94ba-1ce0d146cad4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796201527747
+      }
+    ],
+    "17. Fix remaining Internship submission and certificate-upload defects": [
+      {
+        "executionId": "06e4dbea-9b8d-4d13-94ba-1ce0d146cad4",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796201527988
+      }
+    ],
+    "18. Targeted final verification of the task 17 certificate-upload fixes": [
+      {
+        "executionId": "36a47c72-6931-41ad-98db-10d269d4c6cb",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796201850875
+      },
+      {
+        "executionId": "36a47c72-6931-41ad-98db-10d269d4c6cb",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796201857330
+      },
+      {
+        "executionId": "36a47c72-6931-41ad-98db-10d269d4c6cb",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796202880196
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Write bug condition exploration tests": [
+      {
+        "executionId": "eb95bed1-df82-4896-ab42-597d07ebf181",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796318847871
+      },
+      {
+        "executionId": "eb95bed1-df82-4896-ab42-597d07ebf181",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796319540514
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "eb95bed1-df82-4896-ab42-597d07ebf181",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796319545761
+      },
+      {
+        "executionId": "eb95bed1-df82-4896-ab42-597d07ebf181",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796319821670
+      }
+    ],
+    "3. Fix code for logo, Key Dates and Form-I discard (no dev database access)": [
+      {
+        "executionId": "eb95bed1-df82-4896-ab42-597d07ebf181",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796319835868
+      },
+      {
+        "executionId": "eb95bed1-df82-4896-ab42-597d07ebf181",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796322162910
+      }
+    ],
+    "4. Checkpoint - Code complete, tests pass, ready to ask for dev approval": [
+      {
+        "executionId": "9579ae4a-35a0-4178-8a98-7d543fa21fbe",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796322488739
+      }
+    ],
+    "5. Dev DB P0: identity check and baseline snapshot (read-only) - REQUIRES USER APPROVAL": [
+      {
+        "executionId": "9579ae4a-35a0-4178-8a98-7d543fa21fbe",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796322489000
+      },
+      {
+        "executionId": "9579ae4a-35a0-4178-8a98-7d543fa21fbe",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796322615190
+      }
+    ],
+    "6. Dev DB B1: take and verify backup - REQUIRES USER APPROVAL": [
+      {
+        "executionId": "9579ae4a-35a0-4178-8a98-7d543fa21fbe",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796322616832
+      },
+      {
+        "executionId": "0bef8f5c-30d0-4e52-9bdd-9b3925416d03",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796323312356
+      },
+      {
+        "executionId": "0bef8f5c-30d0-4e52-9bdd-9b3925416d03",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796323470798
+      }
+    ],
+    "6A. Correct migrations M1-M5 and validate on the isolated e2e database (no dev execution)": [
+      {
+        "executionId": "f9b54f80-d943-446c-9c9b-320318144895",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796323768646
+      }
+    ],
+    "7. Dev DB M1 and M2: schedule prerequisites - REQUIRES USER APPROVAL": [
+      {
+        "executionId": "5f5379b5-e2ab-44df-ba1a-8ac33ff460d3",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796324422661
+      },
+      {
+        "executionId": "5f5379b5-e2ab-44df-ba1a-8ac33ff460d3",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796327305817
+      },
+      {
+        "executionId": "0fcee625-0325-465c-8104-e675e51c8326",
+        "chatSessionId": "sess_1c1b4446-2710-415b-859d-2f8e3027848e",
+        "timestamp": 1796328674710
+      }
+    ],
+    "3.1 Fix the header logo (issue 1)": [
+      {
+        "executionId": "4161b881-27d1-476a-930e-b82f7cfaf518",
+        "chatSessionId": "sess_9709f34c-b9f6-4563-a2b9-1c734445865f",
+        "timestamp": 1796327325887
+      },
+      {
+        "executionId": "c546b1b0-1d51-4869-ab51-6548405014ce",
+        "chatSessionId": "sess_1578ef9f-6efc-47f8-ad33-a51a2bcc9d57",
+        "timestamp": 1796327406461
+      },
+      {
+        "executionId": "c546b1b0-1d51-4869-ab51-6548405014ce",
+        "chatSessionId": "sess_1578ef9f-6efc-47f8-ad33-a51a2bcc9d57",
+        "timestamp": 1796327472320
+      },
+      {
+        "executionId": "a3ae3e76-5e5f-46fa-8bc7-8d70e1534ca2",
+        "chatSessionId": "sess_7c66d903-9462-4ec2-a7ce-61dca86c3417",
+        "timestamp": 1796327801509
+      }
+    ],
+    "3.2 Add the five-event schedule migration file and server upsert route (issue 3, server)": [
+      {
+        "executionId": "ff6a2293-5dbb-4668-b491-5208720a733e",
+        "chatSessionId": "sess_2490f6d3-4e91-4df9-a252-cb6a7812df2a",
+        "timestamp": 1796327510288
+      },
+      {
+        "executionId": "ff6a2293-5dbb-4668-b491-5208720a733e",
+        "chatSessionId": "sess_2490f6d3-4e91-4df9-a252-cb6a7812df2a",
+        "timestamp": 1796327553113
+      }
+    ],
+    "3.3 Rework the Key Dates card (issue 3, client)": [
+      {
+        "executionId": "cfcaf69b-116e-4a52-838f-756f77490681",
+        "chatSessionId": "sess_1c1b4446-2710-415b-859d-2f8e3027848e",
+        "timestamp": 1796327569950
+      },
+      {
+        "executionId": "cfcaf69b-116e-4a52-838f-756f77490681",
+        "chatSessionId": "sess_1c1b4446-2710-415b-859d-2f8e3027848e",
+        "timestamp": 1796327634319
+      }
+    ],
+    "3.4 Add Form-I batch status and discard (issue 5)": [
+      {
+        "executionId": "f317d704-e0c1-442f-84aa-886ecbc2014b",
+        "chatSessionId": "sess_dd46d5e3-a4a2-4bbc-81af-74ccb08e8e1a",
+        "timestamp": 1796327647633
+      },
+      {
+        "executionId": "f317d704-e0c1-442f-84aa-886ecbc2014b",
+        "chatSessionId": "sess_dd46d5e3-a4a2-4bbc-81af-74ccb08e8e1a",
+        "timestamp": 1796327780649
+      }
+    ]
+  }
+}

@@ -1,0 +1,752 @@
+{
+  "pbtResults": {
+    "3. Write bug condition exploration tests": {
+      "status": "passed",
+      "failingExample": "A-D DB: project generate 500 (42703), GET /panel-allocations/project/2026 503, Best Project GET/PUT 503 (42P01), move routes 404. Full DB: move routes 404 (project and internship); stale PUT expectedRevision '0' at revision 1 returns 200 and overwrites selection [\"1\"] with [\"2\"] (revision 2).",
+      "lastRunTimestamp": 1796218623773
+    },
+    "4. Write preservation property tests (BEFORE implementing the fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796219158630
+    },
+    "9.1 Verify bug condition exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221771388
+    },
+    "9.2 Verify preservation tests still pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1796221832249
+    }
+  },
+  "executionHistory": {
+    "1. Targeted inspection per workflow, then record findings in design.md": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216498501
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216510436
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796217182348
+      }
+    ],
+    "2.1 Create `server/migrations/20261202_001_project_panel_team_assignments.sql`": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216498599
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796217490464
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796217733366
+      }
+    ],
+    "2.2 Create `server/migrations/20261202_002_best_project_selections.sql`": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216498707
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796217733539
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796217904270
+      }
+    ],
+    "2.3 Update documents": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216498784
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796217904600
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796218055553
+      }
+    ],
+    "2.4 Extend `server/scripts/e2eTestDatabase.mjs`": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216498860
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796218055674
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796218145573
+      }
+    ],
+    "2.5 Static tests: `server/migrations20261202.test.js` (MOCKED)": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216498952
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796218146511
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796218272596
+      }
+    ],
+    "3. Write bug condition exploration tests": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499034
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796218273359
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796218653462
+      }
+    ],
+    "4. Write preservation property tests (BEFORE implementing the fix)": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499111
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796218653558
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219186332
+      }
+    ],
+    "5.1 A. Internship Panel Allocation": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499185
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219186431
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219334551
+      }
+    ],
+    "5.2 B. Project Panel Allocation": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499295
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219335193
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219596985
+      }
+    ],
+    "5.3 C. Best Project Selection": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499369
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219597288
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219753182
+      }
+    ],
+    "5.4 D. Project Mentor Allocation": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499446
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219754209
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219849171
+      }
+    ],
+    "6.1 Coordinator panel interface (Internship and Project)": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499522
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219849859
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219993637
+      }
+    ],
+    "6.2 Best Project and mentor allocation views": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499591
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219994027
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796220093454
+      }
+    ],
+    "6.3 HOD and student surfaces": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499665
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796220092939
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796220171554
+      }
+    ],
+    "7. MOCKED tests per workflow": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499739
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796220171771
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796220425093
+      }
+    ],
+    "8.1 `server/internshipPanelAllocation.e2e.postgres.test.js`": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499811
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796220426118
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796220662848
+      }
+    ],
+    "8.2 `server/projectPanelAllocation.e2e.postgres.test.js`": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499883
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796220663398
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221173092
+      }
+    ],
+    "8.3 `server/bestProjectSelection.e2e.postgres.test.js`": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216499956
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221173560
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221380371
+      }
+    ],
+    "8.4 `server/projectMentorAllocationRules.e2e.postgres.test.js`": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216500027
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221381213
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221716779
+      }
+    ],
+    "9.1 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216500100
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221717073
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221790013
+      }
+    ],
+    "9.2 Verify preservation tests still pass": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216500169
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221790589
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221856281
+      }
+    ],
+    "10. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216500243
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221856899
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796222816798
+      }
+    ],
+    "11. Write the final report `evaluation-allocation-management-report.md` at the repository root": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796216500317
+      },
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796222817013
+      },
+      {
+        "executionId": "a9d8bf92-534c-406c-941f-f7da1f7d5173",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796223630585
+      },
+      {
+        "executionId": "a9d8bf92-534c-406c-941f-f7da1f7d5173",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796223728558
+      }
+    ],
+    "2. Prepare migrations, documents and the test-database script (files only; apply to the test database only in task 3)": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796218272672
+      }
+    ],
+    "5. Fix for the allocation gaps (backend)": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796219849286
+      }
+    ],
+    "6. Frontend completion": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796220171639
+      }
+    ],
+    "8. REAL PostgreSQL end-to-end suites (test database only)": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221716907
+      }
+    ],
+    "9. Verify the fix": [
+      {
+        "executionId": "3a3003eb-94e0-42de-aa88-64355a67cd4b",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796221856428
+      }
+    ],
+    "12.1 Windows `npm run dev` storage blocker: `EPERM: operation not permitted, mkdir 'C:\\ProgramData\\SMVDU-Setu\\private-storage'` from `vite.config.ts → mountExpressApi() → createCertificateStorage()`": [
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796225367280
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796225375954
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796226169041
+      }
+    ],
+    "12.2 Panel generation faculty distribution": [
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796225367377
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796226169243
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796227079732
+      }
+    ],
+    "12.3 Read-only preflight of Project team mappings on `smvdu_setu_db`": [
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796225367449
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796227079884
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796227392516
+      }
+    ],
+    "12.4 Mentor four-team limit at the database level (evaluation and recommendation)": [
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796225367519
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796227392690
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796227869992
+      }
+    ],
+    "12.5 Internship panel generation: remove parallel queries on one pg client": [
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796225367594
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796227870284
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796228486289
+      }
+    ],
+    "12.6 Verification and report": [
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796225367701
+      },
+      {
+        "executionId": "bceb73b9-c2e9-4267-a60d-37d0d1a9f213",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796228486506
+      },
+      {
+        "executionId": "bda18e10-de91-4e8e-bda1-3e0ff03f3974",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796229256922
+      },
+      {
+        "executionId": "bda18e10-de91-4e8e-bda1-3e0ff03f3974",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796231202375
+      }
+    ],
+    "12. Final pre-migration hardening": [
+      {
+        "executionId": "bda18e10-de91-4e8e-bda1-3e0ff03f3974",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796231202483
+      }
+    ],
+    "13.1 Frontend faculty-count validation in `src/components/PanelManagementDialog.tsx`": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796235872771
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796235890025
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796236056823
+      }
+    ],
+    "13.2 Playwright setup and browser-level verification of the four workflows": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796235872937
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796236057118
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796237253985
+      }
+    ],
+    "13.3 Create `server/migrations/20261202_003_mentor_allocation_cap_guard.sql`": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796235873036
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796237254221
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796237793141
+      }
+    ],
+    "13.4 Migration review and rehearsal on the test database": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796235873139
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796237794142
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796238213193
+      }
+    ],
+    "13.5 Verification and report": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796235873257
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796238213505
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239593845
+      }
+    ],
+    "13. Remaining pre-migration work": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594035
+      }
+    ],
+    "14.1 Review and rehearse `20261128_001` (not reviewed before)": [
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796395647083
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796395654698
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796395908832
+      }
+    ],
+    "14.2 Backup and preflight on dev": [
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796395647213
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796395908950
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796396167945
+      }
+    ],
+    "14.3 Apply in order: `20261202_001`, `20261202_002`, `20261202_003`, `20261128_001`": [
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796395647284
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796396883123
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796397213071
+      }
+    ],
+    "14.4 Post-checks and record": [
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796395647353
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796397213288
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796397222866
+      }
+    ],
+    "14. Execute pending migrations on the local dev database `smvdu_setu_db` (USER-AUTHORIZED)": [
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796397222949
+      }
+    ]
+  }
+}

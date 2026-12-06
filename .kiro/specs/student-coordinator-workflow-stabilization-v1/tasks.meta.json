@@ -1,0 +1,954 @@
+{
+  "pbtResults": {
+    "2. Write bug condition exploration tests": {
+      "status": "passed",
+      "failingExample": "Expected failures on unfixed code (17/17 fail): duplicate Form-II promoteStagedFile calls=1 (expected 0); GET /student/internship-opportunities 404; POST /project-schedule/notify 500 (no unique constraint matching ON CONFLICT); Form-II publish response lacks eligibleCount/skippedCount; PUT facultyPerPanel:1 leaves stored value 2; coordinator notification count 0 (expected 1) for all four publish cases; GET /panel-management/project with 42703 returns 500; waitlisted result has no reason.",
+      "lastRunTimestamp": 1796242695775
+    },
+    "3. Write preservation property tests (BEFORE implementing fixes)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796243557186
+    },
+    "6.1 Verify bug condition exploration tests now pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1796400283945
+    },
+    "6.2 Verify preservation tests still pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1796400408906
+    }
+  },
+  "executionHistory": {
+    "1.1 Issue 1: Internship Form-I/Form-II persistence": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239593718
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239621239
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239776822
+      }
+    ],
+    "1.2 Issue 2: My Opportunities": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239593914
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239776995
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239893694
+      }
+    ],
+    "1.3 Issue 3: Best Projects readiness": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594064
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239894055
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796240111678
+      }
+    ],
+    "1.4 Issue 4: Project Schedule notifications": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594196
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796240112006
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796240228164
+      }
+    ],
+    "1.5 Issue 5: Form-II recipients": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594336
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796240228767
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796240931975
+      }
+    ],
+    "1.6 Issue 6: Project Panel Management": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594407
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796240932262
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241074949
+      }
+    ],
+    "1.7 Issue 7: Project Mentor Allocation": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594484
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241075248
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241426834
+      }
+    ],
+    "1.8 Issue 8: Evaluation, Attendance, Marksheet": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594552
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241427017
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241609278
+      }
+    ],
+    "1.9 Issue 9: Internship Panel faculty controls": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594619
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241609462
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241735385
+      }
+    ],
+    "1.10 Issue 10: Coordinator notification on publication": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594689
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241734827
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241843237
+      }
+    ],
+    "1.11 Issue 11: Logo": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594773
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241843643
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241917237
+      }
+    ],
+    "2. Write bug condition exploration tests": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594854
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241917858
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796242733239
+      }
+    ],
+    "3. Write preservation property tests (BEFORE implementing fixes)": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239594970
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796242732592
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796243596737
+      }
+    ],
+    "4.1 Issue 1: Form-I/Form-II persistence and duplicate guard": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595051
+      },
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796243597154
+      },
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281077548
+      },
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281077686
+      },
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281132260
+      },
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796282125043
+      }
+    ],
+    "4.2 Issue 2: One My Opportunities record per Form-I": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595130
+      },
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796282125730
+      },
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796282501534
+      }
+    ],
+    "4.3 Issue 3: Best Projects readiness contract": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595276
+      },
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796282502216
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796284738347
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796285089520
+      },
+      {
+        "executionId": "cced6b30-fdfc-4a50-9e4d-45f8f36c2404",
+        "chatSessionId": "sess_9ace7aa9-ff5c-49dc-a587-17e54e6f5afb",
+        "timestamp": 1796296853150
+      },
+      {
+        "executionId": "751bd1ae-02dd-478f-83f0-0091ba8f9111",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796305912717
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796400010798
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796400196068
+      }
+    ],
+    "4.4 Issue 4: Project Schedule notifications": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595415
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796285089867
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796285908779
+      }
+    ],
+    "4.5 Issue 5: Form-II publication counts and recipients": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595474
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796285909399
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796287117162
+      }
+    ],
+    "4.6 Issue 6: Project Panel Management": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595536
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796287117747
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796288236617
+      }
+    ],
+    "4.7 Issue 7: Project Mentor Allocation usability and correctness": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595608
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796288236805
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796288665697
+      }
+    ],
+    "4.8 Issue 8: Workflow Management downloads": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595671
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796288666335
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796289036569
+      }
+    ],
+    "4.9 Issue 9: Internship Panel faculty controls": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595731
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796289038747
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796290041078
+      }
+    ],
+    "4.10 Issue 10: Coordinator notification on publication": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595796
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796290041518
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796290535320
+      }
+    ],
+    "4.11 Issue 11: SMVDU logo": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595860
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796290536748
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796291166414
+      }
+    ],
+    "5.1 Issue 1: submit, log out, log in, refresh, direct navigation, repeated click": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239595938
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316099862
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796397223252
+      },
+      {
+        "executionId": "2745abe4-cfba-40eb-a148-da0ed8b9beed",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796397271003
+      }
+    ],
+    "5.2 Issue 2: one card per internship after refresh and repeated loads": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596014
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316100090
+      }
+    ],
+    "5.3 Issue 3: Best Projects on the test database with the schema applied, and the pending message with a temporarily absent table inside a test-only database state": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596104
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316100231
+      }
+    ],
+    "5.4 Issue 6: Project Panel Management load, minimum edit, validation messages and states": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596266
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316101018
+      }
+    ],
+    "5.5 Issue 7: Mentor Allocation workflow explanation, ranked preferences, faculty table, reasons, capacity edit": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596351
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316102215
+      }
+    ],
+    "5.6 Issue 8: Attendance and Marksheet downloads enabled, Evaluation Workflow honestly unavailable": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596439
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316103037
+      }
+    ],
+    "5.7 Issue 9: Internship panel faculty swap, replace, move, remove with reasons and persistence after refresh": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596523
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316103255
+      }
+    ],
+    "5.8 Issue 10: publish Form-I and Form-II and read the coordinator notification": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596608
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316104062
+      }
+    ],
+    "5.9 Issue 11: logo loads from the local path in the dev server and in the built output (skipped with a reported reason only if task 4.11 stopped on a missing file)": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596695
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316104903
+      }
+    ],
+    "6.1 Verify bug condition exploration tests now pass": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596774
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796400197035
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796400305492
+      }
+    ],
+    "6.2 Verify preservation tests still pass": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596860
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796400306213
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796400427382
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239596940
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796400428084
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796402647194
+      }
+    ],
+    "8. Write `student-coordinator-workflow-stabilization-report.md`": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796239597021
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796402647406
+      },
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796403098521
+      }
+    ],
+    "1. Trace each issue and record root causes in design.md": [
+      {
+        "executionId": "e8b8164d-f8f8-45cc-94d6-a1c42f5756fd",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796241917321
+      }
+    ],
+    "4.12 User addition A: Close Form-I Now and Close Form-II Now (Internship and Project)": [
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281077765
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796291167113
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796294672841
+      }
+    ],
+    "4.13 User addition B: panel \"Done\" notifies students, faculty and coordinators with the CSV link": [
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281077849
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796294673841
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796295743283
+      }
+    ],
+    "4.14 User addition C: faculty move and remove in the Panel creation window (Internship and Project)": [
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281077925
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796289039445
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796290041236
+      }
+    ],
+    "4.15 User addition D: remove the Evaluation page": [
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281078002
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796288683085
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796289037530
+      }
+    ],
+    "4.16 User addition E: coordinator Submissions from Form-I": [
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281078069
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796295744002
+      },
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796296799426
+      }
+    ],
+    "5.10 Addition A: a coordinator closes Form-I and Form-II early on the Internship and Project dashboards (confirm dialog), and a student then sees the form as closed": [
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281078139
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316105827
+      }
+    ],
+    "5.11 Additions B and C: in the Panel creation window of both dashboards, move and swap faculty, remove an absent faculty member with a replacement, see the refusal reason when a removal would go below the minimum, then click Done and read the notification with the CSV link as a student, a faculty member and a coordinator": [
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281078215
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316107423
+      }
+    ],
+    "5.12 Addition D: no Evaluation navigation entry or page on either dashboard, and Attendance and Marksheet downloads still work": [
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281078291
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316107573
+      }
+    ],
+    "5.13 Additions E and F: coordinator Submissions shows Form-I details right after the student fills Form-I (both dashboards), and the student's My Opportunities shows one larger card per internship": [
+      {
+        "executionId": "279126a0-9df1-4903-a733-713b725df35e",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796281078362
+      },
+      {
+        "executionId": "c4b0e629-981c-409b-9c82-7006c1243357",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796316108587
+      }
+    ],
+    "4. Fix the eleven issues": [
+      {
+        "executionId": "0efe0413-ef22-40c1-a0a7-b773ac6dc930",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796296799553
+      }
+    ],
+    "5. Add Playwright browser specs (after allocation task 13.2)": [
+      {
+        "executionId": "751bd1ae-02dd-478f-83f0-0091ba8f9111",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796305912902
+      },
+      {
+        "executionId": "751bd1ae-02dd-478f-83f0-0091ba8f9111",
+        "chatSessionId": "sess_5c21a3a4-07bf-4e12-ad12-be705752fd6e",
+        "timestamp": 1796315614738
+      }
+    ],
+    "6. Re-run exploration and preservation tests": [
+      {
+        "executionId": "e133b193-4108-4559-86c4-9d7d2b625325",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796400427470
+      }
+    ],
+    "9. Remove migration file names from the remaining user-facing mentor allocation messages": [
+      {
+        "executionId": "bfa4fcca-99f3-4ceb-a8b9-8a283eee263d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796403686516
+      },
+      {
+        "executionId": "bfa4fcca-99f3-4ceb-a8b9-8a283eee263d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796403695568
+      },
+      {
+        "executionId": "bfa4fcca-99f3-4ceb-a8b9-8a283eee263d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796404899232
+      }
+    ],
+    "10. Resize the SMVDU logo asset for page weight": [
+      {
+        "executionId": "bfa4fcca-99f3-4ceb-a8b9-8a283eee263d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796403686652
+      },
+      {
+        "executionId": "bfa4fcca-99f3-4ceb-a8b9-8a283eee263d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796403695732
+      },
+      {
+        "executionId": "bfa4fcca-99f3-4ceb-a8b9-8a283eee263d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796404899598
+      }
+    ],
+    "11. Final full regression run": [
+      {
+        "executionId": "bfa4fcca-99f3-4ceb-a8b9-8a283eee263d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796403686762
+      },
+      {
+        "executionId": "bfa4fcca-99f3-4ceb-a8b9-8a283eee263d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796404900271
+      },
+      {
+        "executionId": "bfa4fcca-99f3-4ceb-a8b9-8a283eee263d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796406331482
+      }
+    ],
+    "12.1 autocannon load test": [
+      {
+        "executionId": "845976b1-de4a-470a-872e-cd2b4e5db7b0",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796406644714
+      },
+      {
+        "executionId": "845976b1-de4a-470a-872e-cd2b4e5db7b0",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796406646201
+      },
+      {
+        "executionId": "fa0c7d5d-b23d-4823-87aa-41c60e2d5d7d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796408448911
+      },
+      {
+        "executionId": "fa0c7d5d-b23d-4823-87aa-41c60e2d5d7d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796410076944
+      }
+    ],
+    "12.2 Lighthouse audits": [
+      {
+        "executionId": "845976b1-de4a-470a-872e-cd2b4e5db7b0",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796406644855
+      },
+      {
+        "executionId": "fa0c7d5d-b23d-4823-87aa-41c60e2d5d7d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796410077156
+      },
+      {
+        "executionId": "fa0c7d5d-b23d-4823-87aa-41c60e2d5d7d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796410931849
+      }
+    ],
+    "12.3 Secret scanning with gitleaks": [
+      {
+        "executionId": "845976b1-de4a-470a-872e-cd2b4e5db7b0",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796406644948
+      },
+      {
+        "executionId": "845976b1-de4a-470a-872e-cd2b4e5db7b0",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796406645946
+      },
+      {
+        "executionId": "fa0c7d5d-b23d-4823-87aa-41c60e2d5d7d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796408448790
+      },
+      {
+        "executionId": "fa0c7d5d-b23d-4823-87aa-41c60e2d5d7d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796411359576
+      }
+    ],
+    "12.4 Report": [
+      {
+        "executionId": "845976b1-de4a-470a-872e-cd2b4e5db7b0",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796406645057
+      },
+      {
+        "executionId": "fa0c7d5d-b23d-4823-87aa-41c60e2d5d7d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796411691611
+      }
+    ],
+    "12. Load, Lighthouse and secret-scanning checks (user-requested: `npx autocannon`, `npx lighthouse`, gitleaks)": [
+      {
+        "executionId": "fa0c7d5d-b23d-4823-87aa-41c60e2d5d7d",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796411774534
+      }
+    ]
+  }
+}

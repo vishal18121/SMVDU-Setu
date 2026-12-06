@@ -1,0 +1,10 @@
+{
+  "description": "Connects university students with professors, projects, internships, and academic opportunities through a clean, professional platform enhancing career growth.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

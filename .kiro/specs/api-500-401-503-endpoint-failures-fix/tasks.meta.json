@@ -1,0 +1,191 @@
+{
+  "pbtResults": {
+    "2. Write preservation property tests (BEFORE implementing fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796397944479
+    },
+    "3.6 Verify bug condition exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1796399433687
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397299346
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397306098
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397782308
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397299476
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397788729
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397961669
+      }
+    ],
+    "3.1 Report missing schema as 503 in project-mentor routes": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397299550
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397966036
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796398008585
+      }
+    ],
+    "3.2 Report missing schema as 503 in Form-I submissions route": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397299618
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796398012299
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796398061524
+      }
+    ],
+    "3.3 Name the migration file in schedule and panel 503 messages": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397299683
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796398065032
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796398137809
+      }
+    ],
+    "3.4 Add sliding session renewal on the server": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397299774
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796398141608
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399226906
+      }
+    ],
+    "3.5 Handle 401 and session expiry on the client": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397299838
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399230862
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399391931
+      }
+    ],
+    "3.6 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397299905
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399396380
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399443552
+      }
+    ],
+    "3.7 Verify preservation tests still pass": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397299968
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399447536
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399469832
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796397300030
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399474188
+      },
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399826664
+      }
+    ],
+    "3. Fix for API 500/401/503 endpoint failures": [
+      {
+        "executionId": "7facb5c0-961a-41d1-8b1d-7213a6cbd252",
+        "chatSessionId": "sess_e75158e7-cdef-43ec-ac8d-206fe87da63a",
+        "timestamp": 1796399469910
+      }
+    ]
+  }
+}
