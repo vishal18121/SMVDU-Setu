@@ -47,7 +47,7 @@ const FORM2_RECIPIENTS_SQL = `
     FROM public.project_mentor_teams team
     JOIN public.project_mentor_team_members member ON member.team_id = team.id
     JOIN public.student_login student
-      ON student.entry_number = member.entry_number
+      ON upper(btrim(student.entry_number)) = upper(btrim(member.entry_number))
      AND student.school = team.school
    WHERE team.school = $5
      AND team.academic_session = $6

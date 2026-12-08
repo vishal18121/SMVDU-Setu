@@ -508,7 +508,7 @@ for (const [label, route, permission, lastHeader] of [
     pool.query = async (sql, values) => {
       calls.push({ sql, values });
       if (sql.includes('FROM public.professor_role_assignments')) return { rows: [{ ok: 1 }] };
-      assert.match(sql, /submission\.session_year\s*=\s*\$1\s+AND student\.school\s*=\s*\$2/);
+      assert.match(sql, /submission\.session_year\s*=\s*\$1\s+AND EXISTS \([\s\S]*?FROM public\.student_login student[\s\S]*?upper\(btrim\(student\.entry_number\)\)[\s\S]*?student\.school\s*=\s*\$2/);
       assert.doesNotMatch(sql, /status/i, 'all authorized internship submissions are included regardless of status');
       assert.deepEqual(values, [2026, 'School of CSE']);
       return { rows: [{ entry_number: '24BCS101', name: 'Étudiant, "One" ☕', title_of_work: 'Research,\r\n"Area" — Δ' }] };
@@ -1655,11 +1655,11 @@ test('year-specific and general assignments retrieve only school/year-scoped sub
         const submissions = statements[1];
         assert.deepEqual(submissions.values, [2026, 'School of CSE']);
         assert.match(submissions.query, /FROM public\.internship_submission_form1 form1/);
-        assert.match(submissions.query, /LEFT JOIN public\.internship_submission_form2 form2/);
-        assert.match(submissions.query, /JOIN public\.student_login/);
-        assert.match(submissions.query, /student_login\.entry_number = form1\.entry_number/);
+        assert.match(submissions.query, /LEFT JOIN LATERAL \([\s\S]*?FROM public\.internship_submission_form2 f2[\s\S]*?f2\.session_year = form1\.session_year[\s\S]*?LIMIT 1\s*\) form2 ON TRUE/);
+        assert.match(submissions.query, /EXISTS \(\s*SELECT 1\s+FROM public\.student_login student/);
+        assert.match(submissions.query, /upper\(btrim\(student\.entry_number\)\) = upper\(btrim\(form1\.entry_number\)\)/);
         assert.match(submissions.query, /form1\.session_year = \$1/);
-        assert.match(submissions.query, /student_login\.school = \$2/);
+        assert.match(submissions.query, /student\.school = \$2/);
         assert.match(submissions.query, /ORDER BY form1\.name ASC, form1\.entry_number ASC/);
         assert.doesNotMatch(submissions.query, /certificate_url|storage_key|certificate_image(?! IS NOT NULL)/i);
       }, { assignmentRows, submissionRows: [expectedRow] });

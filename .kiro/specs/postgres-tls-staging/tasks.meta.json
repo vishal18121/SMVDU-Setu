@@ -1,0 +1,56 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. TLS option helper and pool wiring": [
+      {
+        "executionId": "b1023607-8cf0-4b1c-becb-b0f8c3112e51",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796739261587
+      },
+      {
+        "executionId": "b1023607-8cf0-4b1c-becb-b0f8c3112e51",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796739268739
+      },
+      {
+        "executionId": "b1023607-8cf0-4b1c-becb-b0f8c3112e51",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796739467847
+      }
+    ],
+    "2. Neon TLS smoke script": [
+      {
+        "executionId": "b1023607-8cf0-4b1c-becb-b0f8c3112e51",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796739261672
+      },
+      {
+        "executionId": "b1023607-8cf0-4b1c-becb-b0f8c3112e51",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796739468807
+      },
+      {
+        "executionId": "b1023607-8cf0-4b1c-becb-b0f8c3112e51",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796739519317
+      }
+    ],
+    "3. Checkpoint: regression": [
+      {
+        "executionId": "b1023607-8cf0-4b1c-becb-b0f8c3112e51",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796739261762
+      },
+      {
+        "executionId": "b1023607-8cf0-4b1c-becb-b0f8c3112e51",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796739519976
+      },
+      {
+        "executionId": "b1023607-8cf0-4b1c-becb-b0f8c3112e51",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796740515376
+      }
+    ]
+  }
+}

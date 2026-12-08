@@ -62,6 +62,7 @@ test.describe.serial('Additions E and F: coordinator Submissions and the My Oppo
     await expect(row).toContainText('Coordinator View Work');
     await expect(row).toContainText('Internship Form-I');
     await expect(row).toContainText('Form-II: Not submitted');
+    await expect(row.locator('td').first()).toContainText(internshipStudent.entry_number);
     await shot(coordinator, '19-internship-submissions-form1');
 
     // After the student's Form-II the same row shows Form-II as submitted with a certificate link.
@@ -96,6 +97,15 @@ test.describe.serial('Additions E and F: coordinator Submissions and the My Oppo
     await page.getByRole('button', { name: 'Submit Form-I' }).click();
     await expect(page.getByRole('status').filter({ hasText: 'Form-I submitted successfully.' })).toBeVisible();
 
+    // Add a second member to the Form-I row so the list shows every member's entry number.
+    await pool.query(
+      `INSERT INTO public.project_mentor_team_members (team_id, academic_session, entry_number, student_name, member_order)
+       SELECT m.team_id, m.academic_session, '26bcs902', 'Second Member', 99
+         FROM public.project_mentor_team_members m
+         JOIN public.project_submission_form1 f ON f.team_id = m.team_id
+        WHERE upper(btrim(f.entry_number)) = $1 AND f.session_year::text = '2028'
+        LIMIT 1`, [projectStudent.entry_number]);
+
     const coordinatorContext = await browser.newContext();
     await signIn(coordinatorContext, professorToken(h.professors.projectB));
     const coordinator = await coordinatorContext.newPage();
@@ -106,6 +116,8 @@ test.describe.serial('Additions E and F: coordinator Submissions and the My Oppo
     await expect(row).toHaveCount(1);
     await expect(row).toContainText('Project Form-I');
     await expect(row).toContainText('Submitted');
+    await expect(row.locator('td').first()).toContainText('26BCS901');
+    await expect(row.locator('td').first()).toContainText('26BCS902 (Second Member)');
     await expect(coordinator.locator('tbody').getByText(/Form-II/)).toHaveCount(0);
     await shot(coordinator, '19-project-submissions-form1');
     await coordinatorContext.close();

@@ -10,10 +10,11 @@ const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'
 
 test('MOCKED addition E: the coordinator query starts at Form-I and left-joins Form-II per student and session', () => {
   assert.match(query, /FROM public\.internship_submission_form1 form1/);
-  assert.match(query, /LEFT JOIN public\.internship_submission_form2 form2/);
-  assert.match(query, /form2\.entry_number = form1\.entry_number\s+AND form2\.session_year = form1\.session_year/);
+  assert.match(query, /LEFT JOIN LATERAL \(\s*SELECT f2\.\*\s+FROM public\.internship_submission_form2 f2/);
+  assert.match(query, /upper\(btrim\(f2\.entry_number\)\) = upper\(btrim\(form1\.entry_number\)\)\s+AND f2\.session_year = form1\.session_year/);
+  assert.match(query, /LIMIT 1\s+\) form2 ON TRUE/);
   assert.match(query, /form1\.session_year = \$1/);
-  assert.match(query, /student_login\.school = \$2/);
+  assert.match(query, /EXISTS \(\s*SELECT 1\s+FROM public\.student_login student[\s\S]*student\.school = \$2/);
   assert.doesNotMatch(query, /certificate_image(?! IS NOT NULL)/, 'the storage key is not selected');
 });
 

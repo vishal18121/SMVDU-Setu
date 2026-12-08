@@ -1406,7 +1406,7 @@ function TeamsView({ config }: { config: RoleConfig }) {
         </div>
       ) : (
         /* Team cards grid */
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16, alignItems: 'start' }}>
             {teams.map(team => {
             const isOpen = expanded === team.id;
             return (
@@ -1414,7 +1414,7 @@ function TeamsView({ config }: { config: RoleConfig }) {
                 {/* Card header — clickable */}
                 <div style={{ padding: '18px 20px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 14 }}
                   onClick={() => setExpanded(isOpen ? null : team.id)}
-                  role="button" tabIndex={0}
+                  role="button" tabIndex={0} aria-expanded={isOpen}
                   onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setExpanded(isOpen ? null : team.id); } }}>
                   <div style={{ width: 40, height: 40, borderRadius: 10, background: `color-mix(in srgb, ${config.accentColor} 9.4%, transparent)`, border: `1.5px solid color-mix(in srgb, ${config.accentColor} 20%, transparent)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={config.accentColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1480,9 +1480,11 @@ function SubmissionsView({ config, role }: { config: RoleConfig; role: CoordRole
     submitted: string | null;
     status: string;
     form2?: { submitted: boolean; certificateUrl: string | null };
+    members?: string[];
   }
   interface Form1Submission {
     id: number;
+    members?: { entryNumber: string; name?: string | null }[];
     entry_number: string;
     name?: string | null;
     project_title?: string | null;
@@ -1525,6 +1527,10 @@ function SubmissionsView({ config, role }: { config: RoleConfig; role: CoordRole
             type: 'Project Form-I',
             submitted: item.submitted_at ?? null,
             status: item.submission_status || 'Submitted',
+            members: (item.members ?? []).map(member => {
+              const memberName = member.name?.trim();
+              return `${member.entryNumber.toUpperCase()}${memberName ? ` (${memberName})` : ''}`;
+            }),
           })))
       : fetchData<InternshipSubmission>(`/api/internship-submissions?year=${encodeURIComponent(year)}`)
           .then((items): SubmissionRow[] => items.map(item => ({
@@ -1619,7 +1625,12 @@ function SubmissionsView({ config, role }: { config: RoleConfig; role: CoordRole
                     <tr key={row.id} style={{ borderBottom: `1px solid var(--ds-border)` }}
                       onMouseEnter={e => e.currentTarget.style.background = 'var(--ds-surface-muted)'}
                       onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-                      <td style={{ ...tdSt, fontWeight: 600 }}>{row.entry}</td>
+                      <td style={{ ...tdSt, fontWeight: 600 }}>
+                        {row.entry}
+                        {row.members?.map(line => (
+                          <div key={line} style={{ fontSize: 12, fontWeight: 400, color: 'var(--ds-text-body)' }}>{line}</div>
+                        ))}
+                      </td>
                       <td style={tdSt}>{row.name}</td>
                       <td style={tdSt}><span style={{ fontSize: 12, fontWeight: 600, padding: '2px 10px', borderRadius: 20, background: tc.bg, color: tc.color }}>{row.type}</span></td>
                       <td style={{ ...tdSt, color: 'var(--ds-text-body)' }}>{formatDate(row.submitted)}</td>

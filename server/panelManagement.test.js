@@ -1045,6 +1045,7 @@ test('MOCKED issue 6: PUT project batch maps a missing schema to 503', async () 
 
 test('Done (finalize) names the finalizing coordinator as an explicit, de-duplicated recipient', async () => {
   let recipientQuery;
+  let studentPreCheckSql;
   const client = {
     async query(sql, values = []) {
       if (sql.includes('SELECT id, status FROM public.project_panel_batches')) return { rows: [{ id: 3, status: 'DRAFT' }] };
@@ -1060,7 +1061,13 @@ test('Done (finalize) names the finalizing coordinator as an explicit, de-duplic
         recipientQuery = { sql, values };
         return { rows: [{ recipient_id: 'P001' }, { recipient_id: 'P9' }] };
       }
-      if (sql.includes('SELECT entry_number::varchar AS recipient_id')) return { rows: [{ recipient_id: 'E1' }] };
+      // Student recipients come from the pre-check: snapshot students, then student_login rows.
+      if (sql.includes('SELECT entry_number FROM public.project_panel_students WHERE batch_id'))
+        return { rows: [{ entry_number: 'E1' }] };
+      if (sql.includes('FROM public.student_login')) {
+        studentPreCheckSql = sql;
+        return { rows: [{ entry_number: 'E1' }] };
+      }
       return { rows: [], rowCount: 1 };
     },
     release() {},
@@ -1073,6 +1080,7 @@ test('Done (finalize) names the finalizing coordinator as an explicit, de-duplic
     params: { kind: 'project', year: '2026' }, query: {}, body: {}, user: projectCoordinator,
   });
   assert.equal(response.statusCode, 200);
+  assert.match(studentPreCheckSql, /upper\(btrim\(/);
   assert.match(recipientQuery.sql, /UNION\s+SELECT \$4::varchar/);
   assert.equal(recipientQuery.values[3], 'P001');
   assert.equal(response.body.studentNotificationCount, 1);

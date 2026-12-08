@@ -228,8 +228,13 @@ async function loadBatch(db, config, school, year) {
       `SELECT assignment.panel_id, assignment.entry_number,
               assignment.student_order, student.name
          FROM public.${config.studentTable} assignment
-         LEFT JOIN public.student_login student
-           ON student.entry_number = assignment.entry_number
+         LEFT JOIN LATERAL (
+                SELECT login.name
+                  FROM public.student_login login
+                 WHERE upper(btrim(login.entry_number)) = upper(btrim(assignment.entry_number))
+                 ORDER BY login.entry_number
+                 LIMIT 1
+              ) student ON TRUE
         WHERE assignment.batch_id = $1
         ORDER BY assignment.panel_id, assignment.student_order`,
       [batch.id],
@@ -563,6 +568,26 @@ export function planInternshipMoves(panelRows, studentRows, moves) {
 }
 
 
+// Entry numbers differ in letter case between student_login and the team snapshots.
+const normalizeEntryKey = value => String(value ?? '').trim().toUpperCase();
+
+// Safe diagnostic summary of a database error. Never includes `detail`, which carries key values.
+function describePanelError(error) {
+  const column = typeof error?.detail === 'string'
+    ? /^Key \(([^)]+)\)=/.exec(error.detail)?.[1]
+    : undefined;
+  const message = String(error?.message ?? '')
+    .replace(/\b\d{2}[A-Za-z]{2,}\d{3}\b/g, '***')
+    .slice(0, 300);
+  return {
+    code: error?.code,
+    constraint: error?.constraint,
+    table: error?.table,
+    column,
+    message,
+  };
+}
+
 function isSchemaMissing(error) {
   return error?.code === '42P01' || error?.code === '42703';
 }
@@ -879,7 +904,7 @@ function addRoutes(app, pool, requireAuth) {
       } catch (error) {
         const rollbackError = await transaction.rollbackAfterFailure();
         if (rollbackError) console.error(`[POST /panel-management/${config.kind}/${year}/generate] rollback failed:`, rollbackError.message);
-        console.error(`[POST /panel-management/${config.kind}/${year}/generate]`, error.message);
+        console.error(`[POST /panel-management/${config.kind}/${year}/generate]`, describePanelError(error));
         if (isSchemaMissing(error) && config.kind === 'PROJECT') return sendProjectSchemaPending(res);
         res.status(500).json({ error: 'Failed to generate and save panels.' });
       } finally {
@@ -1276,6 +1301,62 @@ function addRoutes(app, pool, requireAuth) {
           return res.status(400).json({ error: validationError });
         }
 
+        // Every student notification references student_login by foreign key, but the
+        // panel student snapshot has none. Refuse before any write when a student is gone.
+        // FOR KEY SHARE blocks a concurrent delete or key change until this transaction ends.
+        const { rows: snapshotStudents } = await client.query(
+          `SELECT entry_number FROM public.${config.studentTable} WHERE batch_id = $1`,
+          [batch.id],
+        );
+        const snapshotEntryNumbers = [...new Set(snapshotStudents.map(row => row.entry_number))];
+        const canonicalStudentKeys = [];
+        if (snapshotEntryNumbers.length) {
+          const normalizedSnapshot = [...new Set(snapshotEntryNumbers.map(normalizeEntryKey))];
+          const { rows: registered } = await client.query(
+            `SELECT entry_number FROM public.student_login
+              WHERE upper(btrim(entry_number)) = ANY($1::varchar[]) FOR KEY SHARE`,
+            [normalizedSnapshot],
+          );
+          const loginKeysByNormalized = new Map();
+          for (const row of registered) {
+            const key = normalizeEntryKey(row.entry_number);
+            if (!loginKeysByNormalized.has(key)) loginKeysByNormalized.set(key, []);
+            loginKeysByNormalized.get(key).push(row.entry_number);
+          }
+          const ambiguousEntryNumbers = snapshotEntryNumbers
+            .filter(entryNumber => (loginKeysByNormalized.get(normalizeEntryKey(entryNumber))?.length ?? 0) > 1)
+            .sort();
+          if (ambiguousEntryNumbers.length) {
+            await transaction.rollback();
+            const named = ambiguousEntryNumbers.slice(0, 20).join(', ');
+            const more = ambiguousEntryNumbers.length > 20
+              ? ` and ${ambiguousEntryNumbers.length - 20} more` : '';
+            return res.status(409).json({
+              error: `These entry numbers match more than one student account: ${named}${more}. Fix the student records before finalizing.`,
+              code: 'PANEL_STUDENT_IDENTITY_AMBIGUOUS',
+              ambiguousEntryNumbers,
+            });
+          }
+          const missingEntryNumbers = snapshotEntryNumbers
+            .filter(entryNumber => !loginKeysByNormalized.has(normalizeEntryKey(entryNumber)))
+            .sort();
+          if (missingEntryNumbers.length) {
+            await transaction.rollback();
+            const named = missingEntryNumbers.slice(0, 20).join(', ');
+            const more = missingEntryNumbers.length > 20
+              ? ` and ${missingEntryNumbers.length - 20} more` : '';
+            return res.status(409).json({
+              error: `These students are no longer registered: ${named}${more}. Regenerate or fix the draft before finalizing.`,
+              code: 'PANEL_STUDENTS_NOT_REGISTERED',
+              missingEntryNumbers,
+            });
+          }
+          const canonical = new Set(
+            snapshotEntryNumbers.map(entryNumber => loginKeysByNormalized.get(normalizeEntryKey(entryNumber))[0]),
+          );
+          canonicalStudentKeys.push(...canonical);
+        }
+
         const fileName = `${config.kind.toLowerCase()}_panel_allocations_${year}.csv`;
         const fileData = Buffer.from(createPanelCsv(batch), 'utf8');
         const { rows: fileRows } = await client.query(
@@ -1313,13 +1394,8 @@ function addRoutes(app, pool, requireAuth) {
           [school, coordinatorRoles, batch.id, req.panelProfessorId],
         );
         const professorRecipients = recipientRows.map(row => row.recipient_id);
-        const { rows: studentRecipientRows } = await client.query(
-          `SELECT entry_number::varchar AS recipient_id
-             FROM public.${config.studentTable}
-            WHERE batch_id = $1`,
-          [batch.id],
-        );
-        const studentRecipients = studentRecipientRows.map(row => row.recipient_id);
+        // Canonical student_login keys resolved (and key-locked) by the pre-check above.
+        const studentRecipients = canonicalStudentKeys;
         const title = `${config.kind === 'PROJECT' ? 'Project' : 'Internship'} Panels Finalized`;
         const message = `${config.kind === 'PROJECT' ? 'Project' : 'Internship'} panel assignments have been finalized. Please download the attached panel allocation file.`;
         if (professorRecipients.length) {
@@ -1360,7 +1436,7 @@ function addRoutes(app, pool, requireAuth) {
       } catch (error) {
         const rollbackError = await transaction.rollbackAfterFailure();
         if (rollbackError) console.error(`[POST /panel-management/${config.kind}/${year}/finalize] rollback failed:`, rollbackError.message);
-        console.error(`[POST /panel-management/${config.kind}/${year}/finalize]`, error.message);
+        console.error(`[POST /panel-management/${config.kind}/${year}/finalize]`, describePanelError(error));
         if (isSchemaMissing(error) && config.kind === 'PROJECT') return sendProjectSchemaPending(res);
         res.status(500).json({ error: 'Failed to finalize panels and notify recipients.' });
       } finally {
@@ -1387,7 +1463,8 @@ function addRoutes(app, pool, requireAuth) {
           return res.status(404).json({ error: 'No finalized panel allocations were found for this year.' });
         if (req.user.role === 'student') {
           const assigned = batch.panels.filter(panel =>
-            panel.students.some(student => student.entryNumber === req.user.entryNumber),
+            panel.students.some(student =>
+              normalizeEntryKey(student.entryNumber) === normalizeEntryKey(req.user.entryNumber)),
           );
           if (!assigned.length) return res.status(404).json({ error: 'No panel assignment was found for this student.' });
           batch.panels = assigned;
@@ -1472,7 +1549,8 @@ function addRoutes(app, pool, requireAuth) {
                ON student.batch_id = batch.id AND student.panel_id = panel.id
             WHERE notification.attachment_id = $1
               AND notification.recipient_student_entry_number = $3
-              AND student.entry_number = $3 AND batch.status = 'FINALIZED'`,
+              AND upper(btrim(student.entry_number)) = upper(btrim($3))
+              AND batch.status = 'FINALIZED'`,
           [file.id, file.batch_id, req.user.entryNumber],
         );
         if (!recipientRows.length) return res.status(404).json({ error: 'Panel allocation file not found.' });

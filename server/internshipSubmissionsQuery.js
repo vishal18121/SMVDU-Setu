@@ -23,11 +23,19 @@ export const coordinatorInternshipSubmissionsQuery = `SELECT form1.entry_number,
               form2.end_date AS form2_end_date,
               (form2.entry_number IS NOT NULL AND form2.certificate_image IS NOT NULL) AS has_certificate
          FROM public.internship_submission_form1 form1
-         JOIN public.student_login
-           ON student_login.entry_number = form1.entry_number
-         LEFT JOIN public.internship_submission_form2 form2
-           ON form2.entry_number = form1.entry_number
-          AND form2.session_year = form1.session_year
+         LEFT JOIN LATERAL (
+              SELECT f2.*
+                FROM public.internship_submission_form2 f2
+               WHERE upper(btrim(f2.entry_number)) = upper(btrim(form1.entry_number))
+                 AND f2.session_year = form1.session_year
+               ORDER BY (f2.entry_number = form1.entry_number) DESC, f2.entry_number
+               LIMIT 1
+         ) form2 ON TRUE
         WHERE form1.session_year = $1
-          AND student_login.school = $2
+          AND EXISTS (
+            SELECT 1
+              FROM public.student_login student
+             WHERE upper(btrim(student.entry_number)) = upper(btrim(form1.entry_number))
+               AND student.school = $2
+          )
         ORDER BY form1.name ASC, form1.entry_number ASC`;

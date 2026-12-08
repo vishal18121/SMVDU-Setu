@@ -14,6 +14,7 @@ import bcrypt       from 'bcryptjs';
 import jwt          from 'jsonwebtoken';
 import rateLimit    from 'express-rate-limit';
 import cookieParser from 'cookie-parser';
+import { readDatabaseSslOption } from './databaseSsl.js';
 import { registerPanelManagementRoutes, registerProjectPanelBatchRoutes } from './panelManagement.js';
 import { registerProjectMentorRoutes } from './projectMentorAllocation.js';
 import { registerBestProjectRoutes } from './bestProjects.js';
@@ -119,6 +120,13 @@ async function finishCertificateStorageReservation(req, options) {
 }
 
 // â”€â”€â”€ DB pool â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+const databaseSsl = readDatabaseSslOption();
+console.log('[DB TLS DIAGNOSTIC]', {
+  dbSslConfigured: Boolean(databaseSsl),
+  rejectUnauthorized: databaseSsl?.rejectUnauthorized,
+  pgSslMode: process.env.PGSSLMODE ?? '(unset)',
+  hostConfigured: Boolean(process.env.DB_HOST),
+});
 const pool = new Pool({
   host:                    requiredEnv('DB_HOST'),
   port:                    Number(requiredEnv('DB_PORT')),
@@ -126,6 +134,7 @@ const pool = new Pool({
   user:                    requiredEnv('DB_USER'),
   password:                requiredEnv('DB_PASSWORD'),
   connectionTimeoutMillis: 5000,
+  ...(databaseSsl ? { ssl: databaseSsl } : {}),
 });
 
 pool.connect()
@@ -3270,11 +3279,31 @@ app.get('/project-form1/submissions',
               submission.project_area, submission.session_year, submission.team_name,
               submission.num_members, submission.member2_name, submission.member2_entry,
               submission.faculty_preferences,
-              submission.submitted_at, submission.submission_status
+              submission.submitted_at, submission.submission_status,
+              COALESCE(
+                (SELECT json_agg(
+                          json_build_object('entryNumber', m.entry_number, 'name', COALESCE(m.student_name, ''))
+                          ORDER BY m.entry_number)
+                   FROM public.project_mentor_team_members m
+                  WHERE m.team_id = submission.team_id),
+                (SELECT json_agg(
+                          json_build_object('entryNumber', f.entry, 'name', COALESCE(f.member_name, ''))
+                          ORDER BY f.ord)
+                   FROM (VALUES
+                          (1, submission.entry_number::text, submission.name::text),
+                          (2, NULLIF(btrim(submission.member2_entry::text), ''), submission.member2_name::text)
+                        ) AS f(ord, entry, member_name)
+                  WHERE f.entry IS NOT NULL),
+                '[]'::json
+              ) AS members
          FROM public.project_submission_form1 submission
-         JOIN public.student_login student ON student.entry_number = submission.entry_number
         WHERE submission.session_year::text = $1::text
-          AND student.school = $2
+          AND EXISTS (
+            SELECT 1
+              FROM public.student_login student
+             WHERE upper(btrim(student.entry_number)) = upper(btrim(submission.entry_number))
+               AND student.school = $2
+          )
         ORDER BY submission.submitted_at DESC`,
       [year, school],
     );
@@ -3521,8 +3550,13 @@ function registerInternshipCsvDownload(pathname, permission, headers, filenamePr
         const { rows } = await pool.query(
           `SELECT submission.entry_number, submission.name, submission.title_of_work
              FROM public.internship_submission_form2 submission
-             JOIN public.student_login student ON student.entry_number = submission.entry_number
-            WHERE submission.session_year = $1 AND student.school = $2
+            WHERE submission.session_year = $1
+              AND EXISTS (
+                SELECT 1
+                  FROM public.student_login student
+                 WHERE upper(btrim(student.entry_number)) = upper(btrim(submission.entry_number))
+                   AND student.school = $2
+              )
             ORDER BY submission.name ASC, submission.entry_number ASC`,
           [year, school],
         );

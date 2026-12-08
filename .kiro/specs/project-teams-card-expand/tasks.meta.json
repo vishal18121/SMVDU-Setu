@@ -1,0 +1,114 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586457291
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586465053
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586776666
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586457385
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586787239
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586990999
+      }
+    ],
+    "3.1 Implement the fix": [
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586457462
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586992299
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796587059439
+      }
+    ],
+    "3.2 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586457539
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796587060142
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796587062397
+      }
+    ],
+    "3.3 Verify preservation tests still pass": [
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586457622
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796587064220
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796587066692
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796586457702
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796587069217
+      },
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796588489684
+      }
+    ],
+    "3. Fix for sibling card appearing expanded": [
+      {
+        "executionId": "162b78d6-7b88-4aa3-ac33-d7748184514c",
+        "chatSessionId": "sess_c3a9c73b-e0f1-4a96-a4ff-f46a648a2050",
+        "timestamp": 1796587066787
+      }
+    ]
+  }
+}
